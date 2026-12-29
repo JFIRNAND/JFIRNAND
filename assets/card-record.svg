@@ -1,8 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 220" width="1100" height="220">
   <rect width="1100" height="220" fill="#080808"/>
   <polygon points="0,192 1100,168 1100,220 0,220" fill="#E60012" opacity="0.25"/>
-
-  <!-- Left Panel: GitHub Stats -->
   <g transform="rotate(-1, 275, 110)">
     <polygon points="24,18 536,10 528,198 18,206" fill="#E60012"/>
     <polygon points="30,24 528,17 520,190 24,198" fill="#080808" stroke="#FFFFFF" stroke-width="3"/>
@@ -14,23 +12,16 @@
     <text x="52" y="160" font-family="'Arial Black', Arial, sans-serif" font-size="16" font-weight="700" fill="#BDBDBD">FORKS / FOLLOWERS</text>
     <text x="498" y="160" text-anchor="end" font-family="Impact, 'Arial Black', sans-serif" font-size="22" font-weight="900" fill="#FFFFFF">1 / 1</text>
   </g>
-
-  <!-- Right Panel: Core Languages -->
   <g transform="rotate(1, 825, 110)">
     <polygon points="566,10 1076,18 1082,206 574,198" fill="#FFFFFF"/>
     <polygon points="572,16 1070,24 1075,198 580,190" fill="#171717" stroke="#E60012" stroke-width="3"/>
     <text x="596" y="56" font-family="Impact, 'Arial Black', sans-serif" font-size="22" font-style="italic" font-weight="900" fill="#FFFFFF" letter-spacing="2">★ ARSENAL LANGUAGES</text>
-
-    <text x="596" y="92" font-family="'Arial Black', Arial, sans-serif" font-size="14" font-weight="900" fill="#FFFFFF">HTML / CSS</text>
+    
+    <text x="596" y="92" font-family="'Arial Black', Arial, sans-serif" font-size="14" font-weight="900" fill="#FFFFFF">HTML</text>
     <rect x="730" y="79" width="310" height="16" fill="#080808" stroke="#FFFFFF" stroke-width="1"/>
-    <rect x="730" y="79" width="248" height="16" fill="#E60012"/>
-
+    <rect x="730" y="79" width="300" height="16" fill="#E60012"/>
     <text x="596" y="124" font-family="'Arial Black', Arial, sans-serif" font-size="14" font-weight="900" fill="#FFFFFF">JAVASCRIPT</text>
     <rect x="730" y="111" width="310" height="16" fill="#080808" stroke="#FFFFFF" stroke-width="1"/>
-    <rect x="730" y="111" width="186" height="16" fill="#FFFFFF"/>
-
-    <text x="596" y="156" font-family="'Arial Black', Arial, sans-serif" font-size="14" font-weight="900" fill="#FFFFFF">C / PYTHON</text>
-    <rect x="730" y="143" width="310" height="16" fill="#080808" stroke="#FFFFFF" stroke-width="1"/>
-    <rect x="730" y="143" width="124" height="16" fill="#B00012"/>
+    <rect x="730" y="111" width="75" height="16" fill="#FFFFFF"/>
   </g>
 </svg>
