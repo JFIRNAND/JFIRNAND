@@ -87,18 +87,19 @@ From crafting **web interfaces** and **UI/UX prototypes** to developing a **feat
 </p>
 
 <p align="center">
-  <img src="./assets/card-missions.svg" alt="Phantom Missions — Featured Projects" width="100%" />
+  <a href="https://github.com/JFIRNAND/BOT-DISCORD"><img src="./assets/card-missions.svg" alt="Phantom Missions — Click to open projects" width="100%" /></a>
 </p>
 
-<p align="center">
-  <a href="https://github.com/JFIRNAND/BOT-DISCORD"><img src="https://img.shields.io/badge/01_BOT--DISCORD-REPO-E60012?style=for-the-badge&labelColor=080808" alt="BOT-DISCORD Repo" /></a>
-  <a href="https://github.com/JFIRNAND/UI-UX-Finance"><img src="https://img.shields.io/badge/02_UI--UX--FINANCE-REPO-FFFFFF?style=for-the-badge&labelColor=080808" alt="UI-UX-Finance Repo" /></a>
-  <a href="https://jfirnand.github.io/UI-UX-Finance/"><img src="https://img.shields.io/badge/DEMO-LIVE-E60012?style=for-the-badge&labelColor=080808" alt="UI-UX-Finance Demo" /></a>
-  <a href="https://github.com/JFIRNAND/TR-PTI-B"><img src="https://img.shields.io/badge/03_TR--PTI--B-REPO-FFFFFF?style=for-the-badge&labelColor=080808" alt="TR-PTI-B Repo" /></a>
-  <a href="https://jfirnand.github.io/TR-PTI-B/"><img src="https://img.shields.io/badge/DEMO-LIVE-E60012?style=for-the-badge&labelColor=080808" alt="TR-PTI-B Demo" /></a>
-  <a href="https://github.com/JFIRNAND/Tugas-Pancasila-M"><img src="https://img.shields.io/badge/04_PANCASILA--M-REPO-FFFFFF?style=for-the-badge&labelColor=080808" alt="Tugas-Pancasila-M Repo" /></a>
-  <a href="https://jfirnand.github.io/Tugas-Pancasila-M/"><img src="https://img.shields.io/badge/DEMO-LIVE-E60012?style=for-the-badge&labelColor=080808" alt="Tugas-Pancasila-M Demo" /></a>
-</p>
+<table align="center">
+  <tr>
+    <td align="center"><a href="https://github.com/JFIRNAND/BOT-DISCORD"><img src="https://img.shields.io/badge/01_BOT--DISCORD-REPO-E60012?style=for-the-badge&labelColor=080808" alt="BOT-DISCORD Repo" /></a></td>
+    <td align="center"><a href="https://github.com/JFIRNAND/UI-UX-Finance"><img src="https://img.shields.io/badge/02_UI--UX--FINANCE-REPO-FFFFFF?style=for-the-badge&labelColor=080808" alt="UI-UX-Finance Repo" /></a>&nbsp;<a href="https://jfirnand.github.io/UI-UX-Finance/"><img src="https://img.shields.io/badge/DEMO-LIVE-E60012?style=for-the-badge&labelColor=080808" alt="UI-UX-Finance Demo" /></a></td>
+  </tr>
+  <tr>
+    <td align="center"><a href="https://github.com/JFIRNAND/TR-PTI-B"><img src="https://img.shields.io/badge/03_TR--PTI--B-REPO-FFFFFF?style=for-the-badge&labelColor=080808" alt="TR-PTI-B Repo" /></a>&nbsp;<a href="https://jfirnand.github.io/TR-PTI-B/"><img src="https://img.shields.io/badge/DEMO-LIVE-E60012?style=for-the-badge&labelColor=080808" alt="TR-PTI-B Demo" /></a></td>
+    <td align="center"><a href="https://github.com/JFIRNAND/Tugas-Pancasila-M"><img src="https://img.shields.io/badge/04_PANCASILA--M-REPO-FFFFFF?style=for-the-badge&labelColor=080808" alt="Tugas-Pancasila-M Repo" /></a>&nbsp;<a href="https://jfirnand.github.io/Tugas-Pancasila-M/"><img src="https://img.shields.io/badge/DEMO-LIVE-E60012?style=for-the-badge&labelColor=080808" alt="Tugas-Pancasila-M Demo" /></a></td>
+  </tr>
+</table>
 
 <p align="center">
   <img src="./assets/divider.svg" alt="Divider" width="100%" />
@@ -151,14 +152,7 @@ From crafting **web interfaces** and **UI/UX prototypes** to developing a **feat
   <img src="./assets/header-contact.svg" alt="SEND A MESSAGE" width="100%" />
 </p>
 
-<p align="center">
-  <a href="https://github.com/JFIRNAND">
-    <img src="https://img.shields.io/badge/GITHUB-JFIRNAND-080808?style=for-the-badge&logo=github&logoColor=FFFFFF&labelColor=E60012" alt="GitHub" />
-  </a>
-  <a href="mailto:70nathanfirnand@gmail.com">
-    <img src="https://img.shields.io/badge/EMAIL-70nathanfirnand%40gmail.com-080808?style=for-the-badge&logo=gmail&logoColor=FFFFFF&labelColor=E60012" alt="Email" />
-  </a>
-</p>
+<p align="center"><a href="https://github.com/JFIRNAND"><img src="https://img.shields.io/badge/GITHUB-JFIRNAND-080808?style=for-the-badge&logo=github&logoColor=FFFFFF&labelColor=E60012" alt="GitHub" /></a>&nbsp;&nbsp;<a href="mailto:70nathanfirnand@gmail.com"><img src="https://img.shields.io/badge/EMAIL-70nathanfirnand%40gmail.com-080808?style=for-the-badge&logo=gmail&logoColor=FFFFFF&labelColor=E60012" alt="Email" /></a></p>
 
 <br />
 
