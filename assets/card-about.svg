@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 360" width="1100" height="360">
+  <defs>
+    <pattern id="ht" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(-15)">
+      <circle cx="3" cy="3" r="1.6" fill="#E60012" opacity="0.22"/>
+    </pattern>
+  </defs>
+  <rect width="1100" height="360" fill="#080808"/>
+  <rect width="1100" height="360" fill="url(#ht)"/>
+  <polygon points="0,330 1100,295 1100,360 0,360" fill="#E60012" opacity="0.18"/>
+
+  <!-- Panel 1: Currently Learning -->
+  <g transform="rotate(-1.2, 270, 95)">
+    <polygon points="28,24 532,14 522,162 20,170" fill="#E60012"/>
+    <polygon points="34,29 524,20 516,154 26,162" fill="#080808" stroke="#FFFFFF" stroke-width="3"/>
+    <polygon points="34,29 310,24 300,62 32,67" fill="#E60012"/>
+    <text x="50" y="54" font-family="Impact, 'Arial Black', sans-serif" font-size="20" font-style="italic" font-weight="900" fill="#FFFFFF" letter-spacing="2">★ CURRENTLY LEARNING</text>
+    <text x="54" y="94" font-family="'Arial Black', Arial, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF">▸ Web Development (HTML5, CSS3, JS)</text>
+    <text x="54" y="122" font-family="'Arial Black', Arial, sans-serif" font-size="16" font-weight="700" fill="#BDBDBD">▸ C Programming &amp; Core Logic</text>
+    <text x="54" y="150" font-family="'Arial Black', Arial, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF">▸ Python Scripting &amp; Problem Solving</text>
+  </g>
+
+  <!-- Panel 2: Interested In -->
+  <g transform="rotate(1.1, 825, 95)">
+    <polygon points="568,14 1072,24 1080,170 578,162" fill="#FFFFFF"/>
+    <polygon points="574,20 1066,29 1074,162 584,154" fill="#171717" stroke="#E60012" stroke-width="3"/>
+    <polygon points="574,20 820,25 812,62 572,58" fill="#FFFFFF"/>
+    <text x="592" y="48" font-family="Impact, 'Arial Black', sans-serif" font-size="20" font-style="italic" font-weight="900" fill="#080808" letter-spacing="2">★ INTERESTED IN</text>
+    <text x="594" y="92" font-family="'Arial Black', Arial, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF">▸ Modern Frontend &amp; UI/UX Design</text>
+    <text x="594" y="120" font-family="'Arial Black', Arial, sans-serif" font-size="16" font-weight="700" fill="#BDBDBD">▸ Discord Bot Automation</text>
+    <text x="594" y="148" font-family="'Arial Black', Arial, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF">▸ Interactive Digital Experiences</text>
+  </g>
+
+  <!-- Panel 3: Exploring -->
+  <g transform="rotate(0.9, 270, 265)">
+    <polygon points="24,192 528,200 520,342 18,334" fill="#FFFFFF"/>
+    <polygon points="30,198 520,205 514,335 24,328" fill="#171717" stroke="#080808" stroke-width="3"/>
+    <polygon points="30,198 250,201 242,238 28,235" fill="#E60012"/>
+    <text x="48" y="226" font-family="Impact, 'Arial Black', sans-serif" font-size="20" font-style="italic" font-weight="900" fill="#FFFFFF" letter-spacing="2">★ EXPLORING</text>
+    <text x="52" y="266" font-family="'Arial Black', Arial, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF">▸ Full-Featured Bot Systems (RPG, Economy)</text>
+    <text x="52" y="294" font-family="'Arial Black', Arial, sans-serif" font-size="16" font-weight="700" fill="#BDBDBD">▸ Responsive Web Layouts &amp; GitHub Pages</text>
+    <text x="52" y="322" font-family="'Arial Black', Arial, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF">▸ Git &amp; GitHub Workflows</text>
+  </g>
+
+  <!-- Panel 4: Development Focus & Goals -->
+  <g transform="rotate(-1.1, 825, 265)">
+    <polygon points="572,200 1076,190 1082,334 578,342" fill="#E60012"/>
+    <polygon points="578,206 1070,197 1075,328 584,335" fill="#080808" stroke="#FFFFFF" stroke-width="3"/>
+    <polygon points="578,206 900,200 890,238 576,244" fill="#FFFFFF"/>
+    <text x="596" y="232" font-family="Impact, 'Arial Black', sans-serif" font-size="20" font-style="italic" font-weight="900" fill="#080808" letter-spacing="2">★ FOCUS &amp; GOALS</text>
+    <text x="598" y="270" font-family="'Arial Black', Arial, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF">▸ Write cleaner, maintainable code</text>
+    <text x="598" y="298" font-family="'Arial Black', Arial, sans-serif" font-size="16" font-weight="700" fill="#BDBDBD">▸ Keep shipping real public projects</text>
+    <text x="598" y="326" font-family="'Arial Black', Arial, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF">▸ Grow as a well-rounded developer</text>
+  </g>
+</svg>
