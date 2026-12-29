@@ -2,62 +2,53 @@
   <rect width="1100" height="370" fill="#080808"/>
   <polygon points="0,0 1100,45 1100,0" fill="#E60012" opacity="0.5"/>
   <polygon points="0,370 1100,325 1100,370" fill="#E60012" opacity="0.4"/>
-
-  <!-- Card 1: BOT-DISCORD -->
+  
   <g transform="rotate(-1, 272, 95)">
-    <polygon points="24,20 534,12 526,166 18,174" fill="#E60012"/>
-    <polygon points="30,26 526,19 518,158 24,166" fill="#080808" stroke="#FFFFFF" stroke-width="3"/>
-    <text x="48" y="60" font-family="Impact, 'Arial Black', sans-serif" font-size="28" font-style="italic" font-weight="900" fill="#FFFFFF" letter-spacing="1.5">MISSION 01 // BOT-DISCORD</text>
-    <text x="48" y="92" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#BDBDBD">Multi-purpose Discord bot with RPG system (quest, duel, economy),</text>
-    <text x="48" y="112" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#BDBDBD">marketplace &amp; auction, free-game updates, tickets &amp; security.</text>
-    <rect x="48" y="126" width="110" height="24" fill="#E60012"/>
-    <text x="103" y="143" text-anchor="middle" font-family="'Arial Black', sans-serif" font-size="12" font-weight="900" fill="#FFFFFF">JAVASCRIPT</text>
-    <rect x="168" y="126" width="90" height="24" fill="#FFFFFF"/>
-    <text x="213" y="143" text-anchor="middle" font-family="'Arial Black', sans-serif" font-size="12" font-weight="900" fill="#080808">DISCORD</text>
+    <polygon points="24,20 534,14 526,168 18,174" fill="#E60012"/>
+    <polygon points="30,26 526,21 518,160 24,166" fill="#080808" stroke="#FFFFFF" stroke-width="3"/>
+    <text x="48" y="60" font-family="Impact, 'Arial Black', sans-serif" font-size="24" font-style="italic" font-weight="900" fill="#FFFFFF" letter-spacing="1.2">MISSION 01 // TR-PTI-B</text>
+    <text x="48" y="92" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#BDBDBD">Website streaming anime</text>
+    <text x="48" y="112" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#BDBDBD"></text>
+    <rect x="48" y="126" width="102" height="24" fill="#E60012"/>
+    <text x="99" y="143" text-anchor="middle" font-family="'Arial Black', sans-serif" font-size="12" font-weight="900" fill="#FFFFFF">HTML</text>
+    <rect x="160" y="126" width="92" height="24" fill="#FFFFFF"/>
+    <text x="206" y="143" text-anchor="middle" font-family="'Arial Black', sans-serif" font-size="12" font-weight="900" fill="#080808">★ 3 STARS</text>
+    <rect x="262" y="126" width="104" height="24" fill="#080808" stroke="#E60012" stroke-width="2"/><text x="314" y="143" text-anchor="middle" font-family="'Arial Black', sans-serif" font-size="12" font-weight="900" fill="#FFFFFF">LIVE DEMO</text>
   </g>
-
-  <!-- Card 2: UI-UX-Finance -->
   <g transform="rotate(1, 825, 95)">
-    <polygon points="566,12 1076,20 1082,174 574,166" fill="#FFFFFF"/>
-    <polygon points="572,18 1070,26 1075,166 580,158" fill="#171717" stroke="#E60012" stroke-width="3"/>
-    <text x="594" y="60" font-family="Impact, 'Arial Black', sans-serif" font-size="28" font-style="italic" font-weight="900" fill="#FFFFFF" letter-spacing="1.5">MISSION 02 // UI-UX-FINANCE</text>
-    <text x="594" y="92" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#BDBDBD">Finance UI/UX competition project designed with a focus on</text>
-    <text x="594" y="112" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#BDBDBD">clean visual hierarchy, modern layout &amp; user experience.</text>
-    <rect x="594" y="126" width="76" height="24" fill="#E60012"/>
-    <text x="632" y="143" text-anchor="middle" font-family="'Arial Black', sans-serif" font-size="12" font-weight="900" fill="#FFFFFF">HTML</text>
-    <rect x="680" y="126" width="84" height="24" fill="#FFFFFF"/>
-    <text x="722" y="143" text-anchor="middle" font-family="'Arial Black', sans-serif" font-size="12" font-weight="900" fill="#080808">UI / UX</text>
-    <rect x="774" y="126" width="106" height="24" fill="#080808" stroke="#E60012" stroke-width="2"/>
-    <text x="827" y="143" text-anchor="middle" font-family="'Arial Black', sans-serif" font-size="12" font-weight="900" fill="#FFFFFF">LIVE DEMO</text>
+    <polygon points="566,12 1076,6 1068,160 560,166" fill="#FFFFFF"/>
+    <polygon points="572,18 1068,13 1060,152 566,158" fill="#171717" stroke="#E60012" stroke-width="3"/>
+    <text x="590" y="52" font-family="Impact, 'Arial Black', sans-serif" font-size="24" font-style="italic" font-weight="900" fill="#FFFFFF" letter-spacing="1.2">MISSION 02 // TUGAS-PANCASILA-M</text>
+    <text x="590" y="84" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#BDBDBD">Website tentang sila ke-4</text>
+    <text x="590" y="104" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#BDBDBD"></text>
+    <rect x="590" y="118" width="102" height="24" fill="#E60012"/>
+    <text x="641" y="135" text-anchor="middle" font-family="'Arial Black', sans-serif" font-size="12" font-weight="900" fill="#FFFFFF">HTML</text>
+    <rect x="702" y="118" width="92" height="24" fill="#FFFFFF"/>
+    <text x="748" y="135" text-anchor="middle" font-family="'Arial Black', sans-serif" font-size="12" font-weight="900" fill="#080808">★ 1 STARS</text>
+    <rect x="804" y="118" width="104" height="24" fill="#080808" stroke="#E60012" stroke-width="2"/><text x="856" y="135" text-anchor="middle" font-family="'Arial Black', sans-serif" font-size="12" font-weight="900" fill="#FFFFFF">LIVE DEMO</text>
   </g>
-
-  <!-- Card 3: TR-PTI-B -->
   <g transform="rotate(0.8, 272, 272)">
-    <polygon points="22,196 532,204 526,352 16,344" fill="#FFFFFF"/>
-    <polygon points="28,202 524,210 518,345 22,338" fill="#171717" stroke="#080808" stroke-width="3"/>
-    <text x="48" y="242" font-family="Impact, 'Arial Black', sans-serif" font-size="28" font-style="italic" font-weight="900" fill="#FFFFFF" letter-spacing="1.5">MISSION 03 // TR-PTI-B</text>
-    <text x="48" y="274" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#BDBDBD">Anime streaming web project built with HTML and deployed on</text>
-    <text x="48" y="294" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#BDBDBD">GitHub Pages. Most starred public repository (3 stars).</text>
-    <rect x="48" y="308" width="76" height="24" fill="#E60012"/>
-    <text x="86" y="325" text-anchor="middle" font-family="'Arial Black', sans-serif" font-size="12" font-weight="900" fill="#FFFFFF">HTML</text>
-    <rect x="134" y="308" width="84" height="24" fill="#FFFFFF"/>
-    <text x="176" y="325" text-anchor="middle" font-family="'Arial Black', sans-serif" font-size="12" font-weight="900" fill="#080808">★ 3 STARS</text>
-    <rect x="228" y="308" width="106" height="24" fill="#080808" stroke="#E60012" stroke-width="2"/>
-    <text x="281" y="325" text-anchor="middle" font-family="'Arial Black', sans-serif" font-size="12" font-weight="900" fill="#FFFFFF">LIVE DEMO</text>
+    <polygon points="22,196 532,190 524,344 16,350" fill="#FFFFFF"/>
+    <polygon points="28,202 524,197 516,336 22,342" fill="#171717" stroke="#080808" stroke-width="3"/>
+    <text x="46" y="236" font-family="Impact, 'Arial Black', sans-serif" font-size="24" font-style="italic" font-weight="900" fill="#FFFFFF" letter-spacing="1.2">MISSION 03 // BOT-DISCORD</text>
+    <text x="46" y="268" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#BDBDBD">Bot Discord serbaguna untuk manajemen komunitas dan</text>
+    <text x="46" y="288" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#BDBDBD">hiburan. Dilengkapi sistem RPG (karakter, level, ques...</text>
+    <rect x="46" y="302" width="102" height="24" fill="#E60012"/>
+    <text x="97" y="319" text-anchor="middle" font-family="'Arial Black', sans-serif" font-size="12" font-weight="900" fill="#FFFFFF">JAVASCRIPT</text>
+    <rect x="158" y="302" width="92" height="24" fill="#FFFFFF"/>
+    <text x="204" y="319" text-anchor="middle" font-family="'Arial Black', sans-serif" font-size="12" font-weight="900" fill="#080808">★ 0 STARS</text>
+    
   </g>
-
-  <!-- Card 4: Tugas-Pancasila-M -->
   <g transform="rotate(-0.9, 825, 272)">
-    <polygon points="568,204 1078,194 1084,344 574,352" fill="#E60012"/>
-    <polygon points="574,210 1072,201 1076,338 580,345" fill="#080808" stroke="#FFFFFF" stroke-width="3"/>
-    <text x="594" y="242" font-family="Impact, 'Arial Black', sans-serif" font-size="26" font-style="italic" font-weight="900" fill="#FFFFFF" letter-spacing="1.2">MISSION 04 // TUGAS-PANCASILA-M</text>
-    <text x="594" y="274" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#BDBDBD">Educational web project discussing the 4th principle of</text>
-    <text x="594" y="294" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#BDBDBD">Pancasila (Sila ke-4), hosted live on GitHub Pages.</text>
-    <rect x="594" y="308" width="76" height="24" fill="#E60012"/>
-    <text x="632" y="325" text-anchor="middle" font-family="'Arial Black', sans-serif" font-size="12" font-weight="900" fill="#FFFFFF">HTML</text>
-    <rect x="680" y="308" width="84" height="24" fill="#FFFFFF"/>
-    <text x="722" y="325" text-anchor="middle" font-family="'Arial Black', sans-serif" font-size="12" font-weight="900" fill="#080808">★ 1 STAR</text>
-    <rect x="774" y="308" width="106" height="24" fill="#080808" stroke="#E60012" stroke-width="2"/>
-    <text x="827" y="325" text-anchor="middle" font-family="'Arial Black', sans-serif" font-size="12" font-weight="900" fill="#FFFFFF">LIVE DEMO</text>
+    <polygon points="568,204 1078,198 1070,352 562,358" fill="#E60012"/>
+    <polygon points="574,210 1070,205 1062,344 568,350" fill="#080808" stroke="#FFFFFF" stroke-width="3"/>
+    <text x="592" y="244" font-family="Impact, 'Arial Black', sans-serif" font-size="24" font-style="italic" font-weight="900" fill="#FFFFFF" letter-spacing="1.2">MISSION 04 // UI-UX-FINANCE</text>
+    <text x="592" y="276" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#BDBDBD">Lomba UI/UX</text>
+    <text x="592" y="296" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#BDBDBD"></text>
+    <rect x="592" y="310" width="102" height="24" fill="#E60012"/>
+    <text x="643" y="327" text-anchor="middle" font-family="'Arial Black', sans-serif" font-size="12" font-weight="900" fill="#FFFFFF">HTML</text>
+    <rect x="704" y="310" width="92" height="24" fill="#FFFFFF"/>
+    <text x="750" y="327" text-anchor="middle" font-family="'Arial Black', sans-serif" font-size="12" font-weight="900" fill="#080808">★ 0 STARS</text>
+    <rect x="806" y="310" width="104" height="24" fill="#080808" stroke="#E60012" stroke-width="2"/><text x="858" y="327" text-anchor="middle" font-family="'Arial Black', sans-serif" font-size="12" font-weight="900" fill="#FFFFFF">LIVE DEMO</text>
   </g>
 </svg>
