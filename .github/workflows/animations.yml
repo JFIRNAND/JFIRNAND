@@ -25,7 +25,36 @@ jobs:
         uses: Platane/snk/svg-only@v3
         with:
           github_user_name: ${{ github.repository_owner }}
-          outputs: dist/snake.svg?palette=github-dark
+          outputs: dist/snake.svg?color_snake=#E60012&color_dots=#171717,#4d0008,#8a000f,#b00012,#e60012
+
+      - name: Apply Persona 5 Royal theme to Pacman SVG
+        run: |
+          node -e '
+          const fs = require("fs");
+          const map = {
+            "#0d1117": "#080808",
+            "#161b22": "#171717",
+            "#0e4429": "#4d0008",
+            "#006d32": "#8a000f",
+            "#26a641": "#b00012",
+            "#39d353": "#e60012",
+            "#9be9a8": "#ff4d5a",
+            "#40c463": "#e60012",
+            "#30a14e": "#b00012",
+            "#216e39": "#8a000f",
+            "#ebedf0": "#171717",
+            "#ffff00": "#ffffff",
+            "#ffd700": "#e60012"
+          };
+          for (const f of ["dist/pacman-contribution-graph.svg", "dist/pacman-contribution-graph-dark.svg"]) {
+            if (!fs.existsSync(f)) continue;
+            let s = fs.readFileSync(f, "utf8");
+            for (const [k, v] of Object.entries(map)) {
+              s = s.replace(new RegExp(k, "gi"), v);
+            }
+            fs.writeFileSync(f, s, "utf8");
+            console.log("Themed:", f);
+          }'
 
       - name: Push animations to output branch
         uses: crazy-max/ghaction-github-pages@v3.1.0

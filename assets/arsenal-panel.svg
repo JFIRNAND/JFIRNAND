@@ -1,29 +1,51 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 280" width="1100" height="280">
-  <rect width="1100" height="280" fill="#080808"/>
-  <polygon points="0,0 1100,0 980,280 0,280" fill="#141414"/>
-  <polygon points="980,0 1100,0 1100,280 860,280" fill="#E60012" opacity="0.28"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 310" width="1100" height="310">
+  <defs>
+    <pattern id="ht" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(-15)">
+      <circle cx="3" cy="3" r="1.5" fill="#E60012" opacity="0.2"/>
+    </pattern>
+  </defs>
+  <rect width="1100" height="310" fill="#080808"/>
+  <rect width="1100" height="310" fill="url(#ht)"/>
 
   <!-- Row 1: Programming Languages -->
-  <g transform="rotate(-1, 550, 58)">
-    <polygon points="24,26 320,20 304,84 18,90" fill="#E60012"/>
-    <text x="168" y="62" text-anchor="middle" font-family="Impact, 'Arial Black', sans-serif" font-size="22" font-weight="900" font-style="italic" fill="#FFFFFF" letter-spacing="1.5">LANGUAGES</text>
-    <polygon points="326,20 1068,26 1054,84 310,84" fill="#171717" stroke="#FFFFFF" stroke-width="2.5"/>
-    <text x="352" y="63" font-family="'Arial Black', Impact, sans-serif" font-size="22" font-weight="900" fill="#FFFFFF" letter-spacing="2">★ JAVASCRIPT   •   C   •   PYTHON</text>
+  <g transform="rotate(-0.8, 550, 56)">
+    <polygon points="22,16 1078,8 1072,96 16,104" fill="#E60012"/>
+    <polygon points="28,22 1070,15 1066,89 22,96" fill="#080808" stroke="#FFFFFF" stroke-width="3"/>
+    <polygon points="28,22 330,19 320,92 22,96" fill="#E60012"/>
+    <text x="48" y="65" font-family="Impact, 'Arial Black', sans-serif" font-size="22" font-style="italic" font-weight="900" fill="#FFFFFF" letter-spacing="1.8">★ LANGUAGES</text>
+    <polygon points="370,40 530,36 522,74 362,78" fill="#FFFFFF"/>
+    <text x="446" y="64" text-anchor="middle" font-family="'Arial Black', sans-serif" font-size="16" font-weight="900" fill="#080808">JAVASCRIPT</text>
+    <polygon points="560,40 650,36 642,74 552,78" fill="#E60012"/>
+    <text x="601" y="64" text-anchor="middle" font-family="'Arial Black', sans-serif" font-size="16" font-weight="900" fill="#FFFFFF">C</text>
+    <polygon points="680,40 810,36 802,74 672,78" fill="#FFFFFF"/>
+    <text x="741" y="64" text-anchor="middle" font-family="'Arial Black', sans-serif" font-size="16" font-weight="900" fill="#080808">PYTHON</text>
   </g>
 
-  <!-- Row 2: Frontend -->
-  <g transform="rotate(0.8, 550, 140)">
-    <polygon points="24,108 320,114 306,174 18,168" fill="#FFFFFF"/>
-    <text x="168" y="148" text-anchor="middle" font-family="Impact, 'Arial Black', sans-serif" font-size="22" font-weight="900" font-style="italic" fill="#080808" letter-spacing="1.5">FRONTEND</text>
-    <polygon points="326,114 1068,108 1056,170 312,174" fill="#080808" stroke="#E60012" stroke-width="2.5"/>
-    <text x="352" y="149" font-family="'Arial Black', Impact, sans-serif" font-size="22" font-weight="900" fill="#FFFFFF" letter-spacing="2">★ HTML5   •   CSS3</text>
+  <!-- Row 2: Frontend Development -->
+  <g transform="rotate(0.7, 550, 155)">
+    <polygon points="22,112 1078,120 1072,202 16,194" fill="#FFFFFF"/>
+    <polygon points="28,118 1070,126 1066,196 22,188" fill="#171717" stroke="#E60012" stroke-width="3"/>
+    <polygon points="28,118 330,121 320,192 22,188" fill="#FFFFFF"/>
+    <text x="48" y="162" font-family="Impact, 'Arial Black', sans-serif" font-size="22" font-style="italic" font-weight="900" fill="#080808" letter-spacing="1.8">★ FRONTEND</text>
+    <polygon points="370,136 500,138 492,176 362,174" fill="#E60012"/>
+    <text x="431" y="163" text-anchor="middle" font-family="'Arial Black', sans-serif" font-size="16" font-weight="900" fill="#FFFFFF">HTML5</text>
+    <polygon points="530,136 660,138 652,176 522,174" fill="#FFFFFF"/>
+    <text x="591" y="163" text-anchor="middle" font-family="'Arial Black', sans-serif" font-size="16" font-weight="900" fill="#080808">CSS3</text>
   </g>
 
   <!-- Row 3: Tools & Platforms -->
-  <g transform="rotate(-0.8, 550, 222)">
-    <polygon points="24,196 320,190 304,254 18,260" fill="#E60012"/>
-    <text x="168" y="232" text-anchor="middle" font-family="Impact, 'Arial Black', sans-serif" font-size="22" font-weight="900" font-style="italic" fill="#FFFFFF" letter-spacing="1.5">TOOLS &amp; OPS</text>
-    <polygon points="326,190 1068,196 1054,254 310,254" fill="#171717" stroke="#FFFFFF" stroke-width="2.5"/>
-    <text x="352" y="232" font-family="'Arial Black', Impact, sans-serif" font-size="20" font-weight="900" fill="#FFFFFF" letter-spacing="1.5">★ GIT   •   GITHUB   •   PAGES   •   DISCORD BOT</text>
+  <g transform="rotate(-0.6, 550, 254)">
+    <polygon points="22,216 1078,208 1072,294 16,302" fill="#E60012"/>
+    <polygon points="28,222 1070,215 1066,287 22,294" fill="#080808" stroke="#FFFFFF" stroke-width="3"/>
+    <polygon points="28,222 330,219 320,290 22,294" fill="#E60012"/>
+    <text x="48" y="264" font-family="Impact, 'Arial Black', sans-serif" font-size="22" font-style="italic" font-weight="900" fill="#FFFFFF" letter-spacing="1.8">★ TOOLS</text>
+    <polygon points="365,240 460,237 452,275 357,278" fill="#FFFFFF"/>
+    <text x="408" y="264" text-anchor="middle" font-family="'Arial Black', sans-serif" font-size="15" font-weight="900" fill="#080808">GIT</text>
+    <polygon points="485,240 605,237 597,275 477,278" fill="#E60012"/>
+    <text x="541" y="264" text-anchor="middle" font-family="'Arial Black', sans-serif" font-size="15" font-weight="900" fill="#FFFFFF">GITHUB</text>
+    <polygon points="630,240 810,237 802,275 622,278" fill="#FFFFFF"/>
+    <text x="716" y="264" text-anchor="middle" font-family="'Arial Black', sans-serif" font-size="15" font-weight="900" fill="#080808">GITHUB PAGES</text>
+    <polygon points="835,240 1020,237 1012,275 827,278" fill="#E60012"/>
+    <text x="923" y="264" text-anchor="middle" font-family="'Arial Black', sans-serif" font-size="15" font-weight="900" fill="#FFFFFF">DISCORD BOT</text>
   </g>
 </svg>

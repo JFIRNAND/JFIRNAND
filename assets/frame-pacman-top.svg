@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 46" width="1100" height="46">
+  <rect width="1100" height="46" fill="#080808"/>
+  <!-- Jagged Sawtooth Border -->
+  <polygon points="0,46 0,24 28,8 56,24 84,8 112,24 140,8 168,24 196,8 224,24 252,8 280,24 308,8 336,24 364,8 392,24 420,8 448,24 476,8 504,24 532,8 560,24 588,8 616,24 644,8 672,24 700,8 728,24 756,8 784,24 812,8 840,24 868,8 896,24 924,8 952,24 980,8 1008,24 1036,8 1064,24 1100,6 1100,46" fill="#E60012"/>
+  <polygon points="0,46 0,32 28,16 56,32 84,16 112,32 140,16 168,32 196,16 224,32 252,16 280,32 308,16 336,32 364,16 392,32 420,16 448,32 476,16 504,32 532,16 560,32 588,16 616,32 644,16 672,32 700,16 728,32 756,16 784,32 812,16 840,32 868,16 896,32 924,16 952,32 980,16 1008,32 1036,16 1064,32 1100,14 1100,46" fill="#080808"/>
+  <rect x="40" y="6" width="320" height="30" fill="#FFFFFF" stroke="#080808" stroke-width="3"/>
+  <text x="200" y="27" text-anchor="middle" font-family="Impact, 'Arial Black', sans-serif" font-size="18" font-weight="900" fill="#080808" letter-spacing="3">PACMAN // ARCADE LOG</text>
+  <rect x="970" y="8" width="90" height="26" fill="#E60012" stroke="#FFFFFF" stroke-width="2"/>
+  <text x="1015" y="26" text-anchor="middle" font-family="'Arial Black', sans-serif" font-size="12" font-weight="900" fill="#FFFFFF" letter-spacing="2">STAGE 01</text>
+</svg>

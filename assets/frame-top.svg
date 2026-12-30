@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 38" width="1100" height="38">
+  <rect width="1100" height="38" fill="#080808"/>
+  <polygon points="0,38 0,10 1100,0 1100,38" fill="#E60012"/>
+  <polygon points="0,38 0,18 1100,8 1100,38" fill="#080808"/>
+  <polygon points="20,6 280,2 270,32 10,36" fill="#FFFFFF"/>
+  <text x="145" y="25" text-anchor="middle" font-family="Impact, 'Arial Black', sans-serif" font-size="16" font-style="italic" font-weight="900" fill="#080808" letter-spacing="2">★ PHANTOM LOG</text>
+  <polygon points="1030,8 1084,6 1076,30 1022,32" fill="#E60012"/>
+</svg>
