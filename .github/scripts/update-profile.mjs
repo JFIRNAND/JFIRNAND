@@ -502,7 +502,7 @@ function updateReadmeMissions(repos) {
 
   const block = `${startMarker}
 <p align="center">
-  <a><img src="./assets/missions-top.svg" width="100%" alt="Phantom Missions Compendium" /></a><br/>
+  <a href="#_"><img src="./assets/missions-top.svg" width="100%" alt="Phantom Missions Compendium" /></a><br/>
   ${rowLines}
 </p>
 ${endMarker}`;
