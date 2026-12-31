@@ -4,7 +4,7 @@
   "description": "JFIRNAND GitHub Profile — Persona 5 Royal",
   "type": "module",
   "scripts": {
-    "build": "node .github/scripts/build-about.mjs && node .github/scripts/update-profile.mjs"
+    "build": "node .github/scripts/build-static.mjs && node .github/scripts/build-about.mjs && node .github/scripts/update-profile.mjs"
   },
   "repository": {
     "type": "git",
