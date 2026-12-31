@@ -5,59 +5,61 @@
  *   - header-activity.svg
  *   - footer.svg
  *
- * All text uses actual Persona5Royal font paths — zero woff2 embeds.
+ * All text uses actual Persona5Royal font paths — zero woff2 embeds, zero system fonts.
+ * Sticker letters: each letter backed by a rotated rect, letterform from P5Regular paths.
  * Run: node .github/scripts/build-static.mjs
  */
 import fs from 'node:fs';
 import path from 'node:path';
-import { textToPath } from './font-paths.mjs';
+import { textToPath, measureText } from './font-paths.mjs';
 import { getP5Defs } from './p5-theme.mjs';
 
 const ASSETS_DIR = path.resolve(process.cwd(), 'assets');
 
-// ─── Shared sticker-letter helper ──────────────────────────────────────────
-// Wraps each letter in a rotated rect backing + P5 font path.
-// This replicates the established P5 "newspaper cutout" technique.
+// ─── Sticker-letter helper — P5Regular font paths inside each backing rect ─
 const FILLS = ['#080808','#E60012','#FFFFFF','#080808','#FFFFFF','#E60012','#080808','#FFFFFF','#080808','#E60012','#FFFFFF','#080808'];
 const ROTS  = [-6.9,-5.6, 0.2,-0.4, 4.0, 6.1,-4.4,-1.3, 3.5,-7.5, 3.0,-5.0];
 
 function stickerLetters(text, {
-  startX = 25, baseY = 50, fontSize = 40,
+  startX = 25, baseY = 65, fontSize = 40,
   charWidth = 38, charHeight = 51,
-  diagonal = 'left',   // 'left' | 'right' (which side of diagonal slash)
   letterSpacing = 2,
 } = {}) {
-  const filter = 'url(#p5-sticker)';
   let x = startX;
   const parts = [];
-  const fills = [...FILLS];
-  const rots  = [...ROTS];
 
   for (let i = 0; i < text.length; i++) {
     const ch = text[i];
-    if (ch === ' ') { x += charWidth * 0.42; continue; }
+    if (ch === ' ') { x += Math.round(charWidth * 0.42); continue; }
 
-    const rot    = rots[i % rots.length];
-    const fill   = fills[i % fills.length];
-    const cx     = x + charWidth / 2;
-    const cy     = baseY - fontSize * 0.28;
+    const rot   = ROTS[i % ROTS.length];
+    const fill  = FILLS[i % FILLS.length];
+    const cx    = x + charWidth / 2;
+    const cy    = baseY - fontSize * 0.28;
 
-    // outer white rect
+    // Outer white backing rect (creates sticker white outline via feMorphology)
     const r1 = `<rect x="${x.toFixed(1)}" y="${(baseY - charHeight * 0.72).toFixed(1)}" width="${charWidth}" height="${charHeight}" fill="#FFFFFF" transform="rotate(${rot} ${cx.toFixed(1)} ${cy.toFixed(1)})"/>`;
-    // inner coloured rect
+    // Inner coloured fill rect
     const r2 = `<rect x="${(x + 2).toFixed(1)}" y="${(baseY - charHeight * 0.72 + 2).toFixed(1)}" width="${charWidth - 4}" height="${charHeight - 4}" fill="${fill}" transform="rotate(${rot} ${cx.toFixed(1)} ${cy.toFixed(1)})"/>`;
-    // letter text with consistent system font fallback
+
+    // Letterform: P5Regular font path, centered in backing, rotated to match
     const tf = fill === '#FFFFFF' ? '#080808' : '#FFFFFF';
-    const fontChoice = i % 3 === 0 ? "'Arial Black',Impact,sans-serif"
-                     : i % 3 === 1 ? "Impact,'Arial Black',sans-serif"
-                     : "Georgia,'Times New Roman',serif";
-    const t  = `<text x="${cx.toFixed(1)}" y="${baseY.toFixed(1)}" text-anchor="middle" font-family="${fontChoice}" font-size="${fontSize}" font-weight="900" fill="${tf}" transform="rotate(${(rot * 0.6).toFixed(2)} ${cx.toFixed(1)} ${cy.toFixed(1)})">${ch}</text>`;
+    // textToPath renders at (cx, baseY) then we apply same rotation via SVG transform
+    const letterPath = textToPath(ch, {
+      font: 'regular', size: fontSize,
+      x: cx, y: baseY,
+      fill: tf, anchor: 'middle',
+    });
+    // Wrap the path in a group with the sticker rotation
+    const t = letterPath
+      ? `<g transform="rotate(${(rot * 0.6).toFixed(2)} ${cx.toFixed(1)} ${cy.toFixed(1)})">${letterPath}</g>`
+      : '';
 
     parts.push(r1, r2, t);
     x += charWidth + letterSpacing;
   }
 
-  return `<g filter="${filter}">\n    ${parts.join('')}\n  </g>`;
+  return `<g filter="url(#p5-sticker)">\n    ${parts.filter(Boolean).join('')}\n  </g>`;
 }
 
 // ─── header-arsenal.svg ────────────────────────────────────────────────────

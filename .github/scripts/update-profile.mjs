@@ -17,6 +17,15 @@ async function fetchJson(url) {
 }
 
 /**
+ * SVG arrow polygon pointing top-right → replaces ↗ glyph (notdef in P5 fonts)
+ * Returns inline SVG group elements positioned at (x, y) center
+ */
+function arrowSvg(cx, cy, size, fill) {
+  // Simple right-pointing triangle / arrow mark
+  const hs = size * 0.5;
+  return `<polygon points="${(cx-hs).toFixed(1)},${(cy+hs).toFixed(1)} ${(cx+hs).toFixed(1)},${cy.toFixed(1)} ${(cx-hs).toFixed(1)},${(cy-hs).toFixed(1)}" fill="${fill}"/>`;
+}
+/**
  * Returns an SVG star polygon centred at (cx, cy) with the given size.
  * This avoids sending ★ (U+2605) to textToPath — P5 fonts don't have that glyph.
  */
@@ -496,9 +505,11 @@ function updateReadmeMissions(repos) {
     ? `<polygon points="18,12 238,10 233,44 14,46" fill="${isFirst ? '#FFE600' : '#E60012'}" stroke="#FFFFFF" stroke-width="1.5"${isFirst ? ' class="p5-glow"' : ''}>
          <animate attributeName="opacity" values="1;0.65;1" dur="1.4s" repeatCount="indefinite"/>
        </polygon>
-       ${textToPath('LIVE DEMO ↗', { font:'regular', size:12, x:126, y:33, fill:isFirst ? '#080808' : '#FFFFFF', anchor:'middle', letterSpacing:0.8 })}`
+       ${textToPath('LIVE DEMO', { font:'regular', size:12, x:116, y:33, fill:isFirst ? '#080808' : '#FFFFFF', anchor:'middle', letterSpacing:0.8 })}
+       ${arrowSvg(222, 29, 7, isFirst ? '#080808' : '#FFFFFF')}`
     : `<polygon points="18,12 238,10 233,44 14,46" fill="#171717" stroke="#FFFFFF" stroke-width="1.5"/>
-       ${textToPath('VIEW REPO ↗', { font:'regular', size:12, x:126, y:33, fill:'#FFFFFF', anchor:'middle', letterSpacing:0.8 })}`}
+       ${textToPath('VIEW REPO', { font:'regular', size:12, x:116, y:33, fill:'#FFFFFF', anchor:'middle', letterSpacing:0.8 })}
+       ${arrowSvg(222, 29, 7, '#FFFFFF')}`}
 </svg>`;
 
     fs.writeFileSync(path.join(ASSETS_DIR, `mission-${num}-repo.svg`), repoSvg, 'utf8');

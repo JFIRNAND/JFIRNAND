@@ -89,12 +89,15 @@ function buildRow(idx, { catBg, catFg, starFill, rowBg, borderFill, catLabel, it
 
     curX += tw + 14;  // next label x (14px gap between labels)
 
-    // Use SVG <text> with Impact — crisp, clean, matches P5R UI labels
+    // Use P5Regular font path for label text — actual P5 font, not Impact
+    const labelPath = textToPath(text, {
+      font: 'regular', size: 14,
+      x: midX, y: midY,
+      fill: fg, anchor: 'middle', letterSpacing: 0.5,
+    });
     return `<polygon points="${lo}" fill="#FFFFFF"/>
     <polygon points="${lp}" fill="${bg}"/>
-    <text x="${midX.toFixed(1)}" y="${midY.toFixed(1)}" text-anchor="middle"
-      font-family="Impact,'Arial Black',sans-serif"
-      font-size="14" font-weight="900" fill="${fg}" letter-spacing="0.5">${text}</text>`;
+    ${labelPath}`;
   }).join('\n    ');
 
   return `
