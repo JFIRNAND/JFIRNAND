@@ -74,21 +74,18 @@ function buildAboutSvg() {
     </g>`;
   }).join('');
 
-  // Title banner text — 3 clear zones, no overlap
-  // Zone 1: CONFIDANT pill (kiri, x:16–220)
+  // Title banner text — P5Regular font paths, properly spaced
   const titlePath1 = textToPath('CONFIDANT', {
-    font:'regular', size:20, x:120, y:46,
-    fill:'#FFFFFF', anchor:'middle', letterSpacing:2,
+    font:'regular', size:21, x:112, y:46,
+    fill:'#FFFFFF', anchor:'middle', letterSpacing:1.5,
   });
-  // Zone 2: JFIRNAND (tengah, x:240–460)
   const titlePath2 = textToPath('JFIRNAND', {
-    font:'regular', size:20, x:342, y:46,
-    fill:'#FFFFFF', anchor:'middle', letterSpacing:2,
+    font:'regular', size:21, x:300, y:47,
+    fill:'#FFFFFF', letterSpacing:2,
   });
-  // Zone 3: BASE: INDONESIA (kanan, x:490–740)
   const basePath = textToPath('BASE: INDONESIA', {
-    font:'regular', size:13, x:620, y:38,
-    fill:'#FFFFFF', anchor:'middle', letterSpacing:1.2,
+    font:'regular', size:14, x:572, y:38,
+    fill:'#FFFFFF', letterSpacing:1.2,
   });
   // Info panel
   const infoTitle = textToPath('INFO',   { font:'regular', size:21, x:826, y:266, fill:'#FFFFFF', anchor:'middle', letterSpacing:2 });
@@ -126,32 +123,29 @@ function buildAboutSvg() {
     <polygon points="28,36 746,20 756,82 744,398 22,408 32,190" fill="#FFFFFF"/>
     <polygon points="36,44 738,29 746,84 736,390 30,399 40,190" fill="#080808"/>
 
-    <!-- ── HEADER BANNER: 3 clear zones ── -->
-    <!-- Full banner background from P5 bar asset -->
-    <image href="${p5BarTopUri}" x="28" y="22" width="720" height="56" preserveAspectRatio="none" opacity="0.85"/>
+    <!-- ── HEADER BANNER — authentic P5R 3-layer polygon + p5-bar-top texture ── -->
+    <!-- p5-bar-top.png as base texture across full banner area -->
+    <image href="${p5BarTopUri}" x="10" y="4" width="424" height="66" preserveAspectRatio="none"/>
 
-    <!-- Zone 1: CONFIDANT red pill (left, 28–230) -->
-    <polygon points="30,24 232,20 224,70 26,74" fill="#E60012"/>
-    <polygon points="30,24 232,20 224,70 26,74" fill="none" stroke="#FFFFFF" stroke-width="1.5"/>
+    <!-- CONFIDANT section: outer white → inner black → red fill (classic P5R sticker) -->
+    <polygon points="16,12 436,4 424,62 10,68" fill="#FFFFFF"/>
+    <polygon points="22,18 428,10 418,56 16,62" fill="#080808"/>
+    <polygon points="26,22 204,18 198,54 22,57" fill="#E60012"/>
     ${titlePath1}
 
-    <!-- Vertical divider between zones -->
-    <polygon points="236,24 242,24 240,70 234,70" fill="#FFFFFF" opacity="0.5"/>
-
-    <!-- Zone 2: JFIRNAND (center, 248–456) -->
-    <polygon points="246,24 458,20 452,70 240,74" fill="#080808" opacity="0.6"/>
+    <!-- JFIRNAND — sits in the dark zone right of CONFIDANT pill -->
     ${titlePath2}
 
-    <!-- Vertical divider -->
-    <polygon points="460,24 466,24 462,70 456,70" fill="#FFFFFF" opacity="0.5"/>
+    <!-- Joker icon — anchored to right edge of left panel, clear of text -->
+    <image href="${jokerIconUri}" x="366" y="13" width="44" height="44" preserveAspectRatio="xMidYMid meet"/>
 
-    <!-- Zone 3: BASE badge (right, 468–742) -->
-    <polygon points="468,24 740,20 736,70 464,74" fill="#080808" opacity="0.5"/>
-    <image href="${basedInUri}" x="474" y="30" width="26" height="26" preserveAspectRatio="xMidYMid meet"/>
+    <!-- BASE: INDONESIA — separate right badge using p5-bar-bottom texture -->
+    <image href="${p5BarBotUri}" x="488" y="6" width="260" height="54" preserveAspectRatio="none"/>
+    <!-- Outer white frame for badge -->
+    <polygon points="496,14 750,8 744,58 490,62" fill="#FFFFFF"/>
+    <polygon points="502,19 744,13 739,53 496,57" fill="#080808"/>
+    <image href="${basedInUri}" x="510" y="17" width="28" height="28" preserveAspectRatio="xMidYMid meet"/>
     ${basePath}
-
-    <!-- Joker icon — far right of header, outside the 3 zones -->
-    <image href="${jokerIconUri}" x="700" y="22" width="40" height="40" preserveAspectRatio="xMidYMid meet"/>
 
     ${rowsSvg}
     <image href="${discordUri}" x="615" y="252" width="24" height="24" preserveAspectRatio="xMidYMid meet"/>
