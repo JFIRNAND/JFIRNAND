@@ -74,19 +74,28 @@ function buildAboutSvg() {
     </g>`;
   }).join('');
 
-  // Title banner text as paths — improved proportions and hierarchy
-  // CONFIDANT: larger, more prominent red pill that fills the banner properly
-  const titlePath1 = textToPath('CONFIDANT', { font:'headline', size:26, x:120, y:50, fill:'#FFFFFF', anchor:'middle', letterSpacing:2.5 });
-  // JFIRNAND username: clear separation, larger presence
-  const titlePath2 = textToPath('JFIRNAND',  { font:'regular', size:26, x:300, y:50, fill:'#FFFFFF', letterSpacing:3 });
-  // BASE: INDONESIA — right badge, cleaner alignment
-  const basePath   = textToPath('BASE: INDONESIA', { font:'regular', size:15, x:580, y:40, fill:'#FFFFFF', letterSpacing:1.4 });
+  // Title banner text — 3 clear zones, no overlap
+  // Zone 1: CONFIDANT pill (kiri, x:16–220)
+  const titlePath1 = textToPath('CONFIDANT', {
+    font:'regular', size:20, x:120, y:46,
+    fill:'#FFFFFF', anchor:'middle', letterSpacing:2,
+  });
+  // Zone 2: JFIRNAND (tengah, x:240–460)
+  const titlePath2 = textToPath('JFIRNAND', {
+    font:'regular', size:20, x:342, y:46,
+    fill:'#FFFFFF', anchor:'middle', letterSpacing:2,
+  });
+  // Zone 3: BASE: INDONESIA (kanan, x:490–740)
+  const basePath = textToPath('BASE: INDONESIA', {
+    font:'regular', size:13, x:620, y:38,
+    fill:'#FFFFFF', anchor:'middle', letterSpacing:1.2,
+  });
   // Info panel
-  const infoTitle  = textToPath('INFO',   { font:'headline', size:21, x:826, y:266, fill:'#FFFFFF', anchor:'middle', letterSpacing:2 });
-  const infoRole   = textToPath('PHANTOM DEVELOPER', { font:'regular', size:16, x:794, y:304, fill:'#FFE600', letterSpacing:1 });
-  const infoLine1  = textToPath('Building web UIs, Discord bots,',  { font:'regular', size:13, x:794, y:330, fill:'#FFFFFF' });
-  const infoLine2  = textToPath('and sharpening fundamentals',      { font:'regular', size:13, x:794, y:350, fill:'#D4D4D4' });
-  const infoLine3  = textToPath('one commit at a time.',            { font:'regular', size:13, x:794, y:370, fill:'#D4D4D4' });
+  const infoTitle = textToPath('INFO',   { font:'regular', size:21, x:826, y:266, fill:'#FFFFFF', anchor:'middle', letterSpacing:2 });
+  const infoRole  = textToPath('PHANTOM DEVELOPER', { font:'regular', size:16, x:794, y:304, fill:'#FFE600', letterSpacing:1 });
+  const infoLine1 = textToPath('Building web UIs, Discord bots,',  { font:'regular', size:13, x:794, y:330, fill:'#FFFFFF' });
+  const infoLine2 = textToPath('and sharpening fundamentals',      { font:'regular', size:13, x:794, y:350, fill:'#D4D4D4' });
+  const infoLine3 = textToPath('one commit at a time.',            { font:'regular', size:13, x:794, y:370, fill:'#D4D4D4' });
 
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 430" width="1100" height="430">
   ${defs}
@@ -117,29 +126,32 @@ function buildAboutSvg() {
     <polygon points="28,36 746,20 756,82 744,398 22,408 32,190" fill="#FFFFFF"/>
     <polygon points="36,44 738,29 746,84 736,390 30,399 40,190" fill="#080808"/>
 
-    <!-- Title banner: P5 bar image as texture layer -->
-    <image href="${p5BarTopUri}" x="10" y="2" width="760" height="76" preserveAspectRatio="none" opacity="0.9"/>
+    <!-- ── HEADER BANNER: 3 clear zones ── -->
+    <!-- Full banner background from P5 bar asset -->
+    <image href="${p5BarTopUri}" x="28" y="22" width="720" height="56" preserveAspectRatio="none" opacity="0.85"/>
 
-    <!-- CONFIDANT red pill — wider, more dominant -->
-    <polygon points="22,14 254,10 246,62 18,66" fill="#E60012"/>
-    <!-- White outline of pill -->
-    <polygon points="22,14 254,10 246,62 18,66" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+    <!-- Zone 1: CONFIDANT red pill (left, 28–230) -->
+    <polygon points="30,24 232,20 224,70 26,74" fill="#E60012"/>
+    <polygon points="30,24 232,20 224,70 26,74" fill="none" stroke="#FFFFFF" stroke-width="1.5"/>
     ${titlePath1}
 
-    <!-- Separator dot between CONFIDANT and JFIRNAND -->
-    <circle cx="268" cy="38" r="4" fill="#E60012"/>
+    <!-- Vertical divider between zones -->
+    <polygon points="236,24 242,24 240,70 234,70" fill="#FFFFFF" opacity="0.5"/>
 
-    <!-- JFIRNAND — more space, sits cleanly to the right -->
+    <!-- Zone 2: JFIRNAND (center, 248–456) -->
+    <polygon points="246,24 458,20 452,70 240,74" fill="#080808" opacity="0.6"/>
     ${titlePath2}
 
-    <!-- Joker icon — positioned to right of name with breathing room -->
-    <image href="${jokerIconUri}" x="468" y="10" width="48" height="48" preserveAspectRatio="xMidYMid meet"/>
+    <!-- Vertical divider -->
+    <polygon points="460,24 466,24 462,70 456,70" fill="#FFFFFF" opacity="0.5"/>
 
-    <!-- Base badge — P5 bar image + proper right-side composition -->
-    <image href="${p5BarBotUri}" x="526" y="4" width="230" height="62" preserveAspectRatio="none" opacity="0.9"/>
-    <polygon points="530,10 750,6 744,60 524,64" fill="none" stroke="#FFFFFF" stroke-width="1.5"/>
-    <image href="${basedInUri}" x="538" y="18" width="28" height="28" preserveAspectRatio="xMidYMid meet"/>
+    <!-- Zone 3: BASE badge (right, 468–742) -->
+    <polygon points="468,24 740,20 736,70 464,74" fill="#080808" opacity="0.5"/>
+    <image href="${basedInUri}" x="474" y="30" width="26" height="26" preserveAspectRatio="xMidYMid meet"/>
     ${basePath}
+
+    <!-- Joker icon — far right of header, outside the 3 zones -->
+    <image href="${jokerIconUri}" x="700" y="22" width="40" height="40" preserveAspectRatio="xMidYMid meet"/>
 
     ${rowsSvg}
     <image href="${discordUri}" x="615" y="252" width="24" height="24" preserveAspectRatio="xMidYMid meet"/>
