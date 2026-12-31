@@ -42,7 +42,7 @@
 </p>
 
 <p align="center">
-  <a href="#_"><img src="https://skillicons.dev/icons?i=html,css,js,c,python,git,github&theme=dark" alt="Tech Stack Icons" /></a>
+  <a href="#_"><img src="./assets/arsenal-panel.svg" alt="My Arsenal — HTML5, CSS3, JavaScript, C, Python, Git, GitHub" width="100%" /></a>
 </p>
 
 <p align="center">

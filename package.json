@@ -1,0 +1,23 @@
+{
+  "name": "jfirnand",
+  "version": "1.0.0",
+  "description": "JFIRNAND GitHub Profile — Persona 5 Royal",
+  "type": "module",
+  "scripts": {
+    "build": "node .github/scripts/build-about.mjs && node .github/scripts/update-profile.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/JFIRNAND/JFIRNAND.git"
+  },
+  "keywords": [],
+  "author": "JFIRNAND",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/JFIRNAND/JFIRNAND/issues"
+  },
+  "homepage": "https://github.com/JFIRNAND/JFIRNAND#readme",
+  "dependencies": {
+    "opentype.js": "^2.0.2"
+  }
+}
