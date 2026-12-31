@@ -135,10 +135,25 @@ function buildFooter() {
     letterSpacing: 4,
   });
 
-  // Subtitle path using P5Regular
-  const sub = textToPath('PERSONA 5 ROYAL  —  JFIRNAND', {
-    font: 'regular', size: 16, x: 60, y: 294, fill: '#BDBDBD', letterSpacing: 3,
-  });
+  const subtitleLeft = 'PERSONA 5 ROYAL  ';
+  const subtitleRight = '  JFIRNAND';
+  const subtitleSize = 16;
+  const subtitleSpacing = 3;
+  const subtitleY = 294;
+  const subtitleFill = '#BDBDBD';
+  const separatorWidth = 16;
+  const separatorX = 60 + measureText(subtitleLeft, {
+    font: 'regular', size: subtitleSize, letterSpacing: subtitleSpacing,
+  }) + subtitleSpacing;
+  const sub = `${textToPath(subtitleLeft, {
+    font: 'regular', size: subtitleSize, x: 60, y: subtitleY,
+    fill: subtitleFill, letterSpacing: subtitleSpacing,
+  })}
+  <path d="M${separatorX.toFixed(2)} ${subtitleY - 5} H${(separatorX + separatorWidth).toFixed(2)}" fill="none" stroke="${subtitleFill}" stroke-width="2"/>
+  ${textToPath(subtitleRight, {
+    font: 'regular', size: subtitleSize, x: separatorX + separatorWidth + subtitleSpacing,
+    y: subtitleY, fill: subtitleFill, letterSpacing: subtitleSpacing,
+  })}`;
 
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320">
   ${defs}
