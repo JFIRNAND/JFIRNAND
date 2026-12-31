@@ -186,119 +186,104 @@ function buildWhoSvg() {
   const musicUri     = loadIconDataUri('musicnote.png');
   const movieUri     = loadIconDataUri('movieicon.png');
   const p5rUri       = loadIconDataUri('p5r.png');
-  const sparkleUri   = loadP5DataUri('sparkle.png');
 
-  // ── All text as P5Regular paths ─────────────────────────────────────────
-  // Speaker nameplate: JFIRNAND prominent, not clipped
+  // All text as actual P5 font paths
+  // JFIRNAND — P5Regular (clean, readable as shown in screenshot)
   const namePath = textToPath('JFIRNAND', {
-    font:'regular', size:22, x:260, y:46,
-    fill:'#FFFFFF', letterSpacing:2.5,
+    font:'regular', size:19, x:304, y:42,
+    fill:'#FFFFFF', anchor:'middle', letterSpacing:1.4,
   });
-  // LV badge — right of name, same baseline
+  // LV.MAX badge
   const lvPath = textToPath('LV.MAX', {
-    font:'regular', size:11, x:422, y:46,
-    fill:'#FFE600', letterSpacing:1,
+    font:'regular', size:12, x:454, y:42,
+    fill:'#FFE600', anchor:'middle', letterSpacing:1.2,
   });
-  // Quote bar — full readable width, slightly smaller
+  // Quote bar text
   const quotePath = textToPath(
     '"A developer who keeps learning, building, and turning ideas into real projects."',
-    { font:'regular', size:12, x:238, y:88, fill:'#FFFFFF' }
+    { font:'regular', size:13, x:272, y:94, fill:'#FFFFFF' }
   );
-  // Dialogue body — starts at x:238 so it clears the portrait completely
+  // Dialogue body lines — P5Regular, starts at x:266
   const line1 = textToPath(
-    'Hi, I\'m Jonathan Firnand Firdaus, a developer based in Indonesia.',
-    { font:'regular', size:14, x:238, y:124, fill:'#FFFFFF' }
+    'Hi, I\'m Jonathan Firnand Firdaus (JFIRNAND), a developer based in Indonesia.',
+    { font:'regular', size:14, x:266, y:138, fill:'#FFFFFF' }
   );
   const line2 = textToPath(
     'I focus on web development, UI/UX prototyping, and building Discord bots.',
-    { font:'regular', size:13, x:238, y:148, fill:'#D4D4D4' }
+    { font:'regular', size:13, x:266, y:164, fill:'#D4D4D4' }
   );
   const line3 = textToPath(
     'I like experimenting with new tools and turning ideas into working projects.',
-    { font:'regular', size:13, x:238, y:170, fill:'#D4D4D4' }
+    { font:'regular', size:13, x:266, y:188, fill:'#D4D4D4' }
   );
 
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 270" width="1100" height="270">
   ${defs}
   <defs>
     <clipPath id="who-char-clip">
-      <!-- Portrait clip: left 220px column -->
-      <polygon points="14,20 215,14 206,254 10,260"/>
+      <polygon points="24,20 200,14 190,248 14,254"/>
     </clipPath>
   </defs>
-
-  <!-- Background -->
   <rect width="1100" height="270" fill="#080808"/>
   <rect width="1100" height="270" fill="url(#p5-halftone)"/>
   <rect width="1100" height="270" fill="url(#p5-stripes)"/>
 
-  <!-- Speed slash accent -->
-  <image href="${slashUri}" x="680" y="-10" width="430" height="180" preserveAspectRatio="xMidYMid slice" opacity="0.12">
-    <animate attributeName="opacity" values="0.08;0.20;0.08" dur="2.6s" repeatCount="indefinite"/>
-  </image>
+  <polygon points="0,210 1100,162 1100,270 0,270" fill="#E60012">
+    <animate attributeName="opacity" values="0.16;0.34;0.16" dur="2.4s" repeatCount="indefinite"/>
+  </polygon>
   <polygon points="560,0 1100,0 1100,95 620,62" fill="#E60012">
-    <animate attributeName="opacity" values="0.10;0.24;0.10" dur="3.0s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0.12;0.28;0.12" dur="3.0s" repeatCount="indefinite"/>
   </polygon>
-  <polygon points="0,215 1100,170 1100,270 0,270" fill="#E60012">
-    <animate attributeName="opacity" values="0.14;0.30;0.14" dur="2.4s" repeatCount="indefinite"/>
-  </polygon>
-
-  <!-- Sparkle accent (top right) -->
-  <image href="${sparkleUri}" x="860" y="10" width="240" height="200" preserveAspectRatio="xMidYMid meet" opacity="0.20">
-    <animate attributeName="opacity" values="0.12;0.32;0.12" dur="2.8s" repeatCount="indefinite"/>
+  <image href="${slashUri}" x="640" y="-10" width="460" height="190" preserveAspectRatio="xMidYMid slice" opacity="0.14">
+    <animate attributeName="opacity" values="0.10;0.24;0.10" dur="2.6s" repeatCount="indefinite"/>
   </image>
 
-  <!-- ── LEFT: Character portrait in P5R angled frame ── -->
-  <polygon points="10,14 220,8 210,258 6,264" fill="#FFFFFF"/>
-  <polygon points="14,18 215,12 206,254 10,260" fill="#080808"/>
-  <polygon points="16,20 213,14 204,252 12,258" fill="#E60012"/>
-  <polygon points="16,20 213,14 204,252 12,258" fill="url(#p5-halftone)"/>
-  <g clip-path="url(#who-char-clip)">
-    <g>
-      <animateTransform attributeName="transform" type="translate" values="0,0; 0,-4; 0,0" dur="2.8s" repeatCount="indefinite"/>
-      <image href="${jokerOnlyUri}" x="8" y="14" width="210" height="250" preserveAspectRatio="xMidYMax meet"/>
+  <!-- Character frame (left panel) -->
+  <g>
+    <polygon points="18,14 206,8 196,254 8,260" fill="#FFFFFF"/>
+    <polygon points="22,18 202,12 192,250 12,256" fill="#080808"/>
+    <polygon points="24,20 200,14 190,248 14,254" fill="#E60012"/>
+    <polygon points="24,20 200,14 190,248 14,254" fill="url(#p5-halftone)"/>
+    <g clip-path="url(#who-char-clip)">
+      <g>
+        <animateTransform attributeName="transform" type="translate" values="0,0; 0,-3; 0,0" dur="2.8s" repeatCount="indefinite"/>
+        <image href="${jokerOnlyUri}" x="14" y="26" width="186" height="226" preserveAspectRatio="xMidYMax meet"/>
+      </g>
     </g>
   </g>
 
-  <!-- ── RIGHT: P5R Dialogue box — no tail, wide clean panel ── -->
-  <!-- Outer white frame parallelogram (dialogue style, NO pointed tail) -->
-  <polygon points="234,14 1086,8 1080,256 228,262" fill="#FFFFFF"/>
-  <!-- Inner black fill -->
-  <polygon points="239,19 1081,13 1075,250 233,257" fill="#080808"/>
+  <!-- P5R Speech Bubble (outer white + inner black, with single sharp tail) -->
+  <g>
+    <polygon points="236,42 1082,26 1072,238 228,248 232,158 186,138 234,122" fill="#FFFFFF"/>
+    <polygon points="243,48 1075,33 1066,231 235,241 239,153 200,138 241,127" fill="#080808"/>
 
-  <!-- ── Speaker nameplate strip (top of dialogue box) ── -->
-  <!-- Full-width red nameplate band -->
-  <polygon points="239,19 1081,13 1077,64 235,70" fill="#E60012"/>
-  <!-- Darker overlay for text legibility on nameplate -->
-  <polygon points="239,19 1081,13 1077,64 235,70" fill="#000000" opacity="0.35"/>
-  <!-- White nameplate outline accent (bottom edge) -->
-  <polygon points="235,65 1077,59 1077,64 235,70" fill="#FFFFFF"/>
+    <!-- Speaker nameplate -->
+    <polygon points="224,14 516,8 504,58 214,64" fill="#FFFFFF"/>
+    <polygon points="229,19 510,13 499,53 220,58" fill="#080808"/>
+    <polygon points="233,23 380,20 373,49 225,52" fill="#E60012"/>
+    ${namePath}
+    <polygon points="396,26 401,34 410,35 403,41 405,50 396,45 387,50 389,41 382,35 391,34" fill="#FFE600"/>
+    ${lvPath}
 
-  <!-- JFIRNAND name — large, fully readable, starts well clear of portrait -->
-  ${namePath}
-  <!-- LV.MAX badge -->
-  <polygon points="406,34 462,33 459,55 403,56" fill="#000000" opacity="0.5"/>
-  ${lvPath}
+    <!-- Quote highlight bar -->
+    <polygon points="256,74 1046,64 1042,102 252,112" fill="#E60012"/>
+    ${quotePath}
 
-  <!-- ── Quote highlight bar ── -->
-  <polygon points="239,74 1076,68 1073,100 236,106" fill="#E60012"/>
-  ${quotePath}
+    <!-- Dialogue body — P5Regular paths -->
+    ${line1}
+    ${line2}
+    ${line3}
 
-  <!-- ── Dialogue body ── -->
-  ${line1}
-  ${line2}
-  ${line3}
-
-  <!-- ── Bottom: icons + P5R seal + blinking advance triangle ── -->
-  <image href="${musicUri}" x="860" y="192" width="26" height="26" preserveAspectRatio="xMidYMid meet" opacity="0.85"/>
-  <image href="${movieUri}" x="896" y="192" width="26" height="26" preserveAspectRatio="xMidYMid meet" opacity="0.85"/>
-  <image href="${p5rUri}" x="1022" y="180" width="44" height="44" preserveAspectRatio="xMidYMid meet" class="p5-float">
-    <animateTransform attributeName="transform" type="translate" values="0,0; 0,-4; 0,0" dur="2.2s" repeatCount="indefinite"/>
-  </image>
-  <!-- Blinking advance arrow (P5R dialogue advance indicator) -->
-  <polygon points="1072,210 1082,210 1077,222" fill="#FFE600">
-    <animate attributeName="opacity" values="1;0.15;1" dur="0.9s" repeatCount="indefinite"/>
-  </polygon>
+    <!-- Icons + P5R seal + blinking advance arrow -->
+    <image href="${musicUri}" x="896" y="196" width="26" height="26" preserveAspectRatio="xMidYMid meet" opacity="0.9"/>
+    <image href="${movieUri}" x="930" y="196" width="26" height="26" preserveAspectRatio="xMidYMid meet" opacity="0.9"/>
+    <image href="${p5rUri}" x="970" y="184" width="44" height="44" preserveAspectRatio="xMidYMid meet" class="p5-float">
+      <animateTransform attributeName="transform" type="translate" values="0,0; 0,-4; 0,0" dur="2.2s" repeatCount="indefinite"/>
+    </image>
+    <polygon points="1028,200 1048,200 1038,216" fill="#FFE600">
+      <animate attributeName="opacity" values="1;0.2;1" dur="1s" repeatCount="indefinite"/>
+    </polygon>
+  </g>
 </svg>`;
 }
 
