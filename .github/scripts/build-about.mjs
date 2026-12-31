@@ -11,9 +11,6 @@ function buildAboutSvg() {
   const lightningUri = loadAssetDataUri('pngegg (4).png');
   const daggerUri    = loadAssetDataUri('pngegg.png');
   const slashUri     = loadAssetDataUri('pngegg (3).png');
-  const p5BarTopUri  = loadP5DataUri('p5-bar-top.png');
-  const p5BarBotUri  = loadP5DataUri('p5-bar-bottom.png');
-  const jokerIconUri = loadIconDataUri('jokericon.png');
   const basedInUri   = loadIconDataUri('basedinicon.png');
   const p5rUri       = loadIconDataUri('p5r.png');
   const discordUri   = loadIconDataUri('discordicon.png');
@@ -74,22 +71,22 @@ function buildAboutSvg() {
     </g>`;
   }).join('');
 
-  // Title banner text — P5Regular font paths, properly spaced
+  // Title banner text — P5Headline font paths, matching the missions header.
   const titlePath1 = textToPath('CONFIDANT', {
-    font:'regular', size:21, x:112, y:46,
+    font:'headline', size:20, x:107, y:39,
     fill:'#FFFFFF', anchor:'middle', letterSpacing:1.5,
   });
   const titlePath2 = textToPath('JFIRNAND', {
-    font:'regular', size:21, x:280, y:47,
-    fill:'#FFFFFF', anchor:'middle', letterSpacing:2,
+    font:'headline', size:20, x:270, y:40,
+    fill:'#FFFFFF', anchor:'middle', letterSpacing:1.5,
   });
   const basePath = textToPath('BASE: INDONESIA', {
-    font:'regular', size:14, x:572, y:38,
-    fill:'#FFFFFF', letterSpacing:1.2,
+    font:'headline', size:12, x:574, y:39,
+    fill:'#FFE600', letterSpacing:1.2,
   });
   // Info panel
-  const infoTitle = textToPath('INFO',   { font:'regular', size:21, x:826, y:266, fill:'#FFFFFF', anchor:'middle', letterSpacing:2 });
-  const infoRole  = textToPath('PHANTOM DEVELOPER', { font:'regular', size:16, x:794, y:304, fill:'#FFE600', letterSpacing:1 });
+  const infoTitle = textToPath('INFO',   { font:'headline', size:21, x:826, y:266, fill:'#FFFFFF', anchor:'middle', letterSpacing:2 });
+  const infoRole  = textToPath('PHANTOM DEVELOPER', { font:'headline', size:16, x:794, y:304, fill:'#FFE600', letterSpacing:1 });
   const infoLine1 = textToPath('Building web UIs, Discord bots,',  { font:'regular', size:13, x:794, y:330, fill:'#FFFFFF' });
   const infoLine2 = textToPath('and sharpening fundamentals',      { font:'regular', size:13, x:794, y:350, fill:'#D4D4D4' });
   const infoLine3 = textToPath('one commit at a time.',            { font:'regular', size:13, x:794, y:370, fill:'#D4D4D4' });
@@ -123,28 +120,24 @@ function buildAboutSvg() {
     <polygon points="28,36 746,20 756,82 744,398 22,408 32,190" fill="#FFFFFF"/>
     <polygon points="36,44 738,29 746,84 736,390 30,399 40,190" fill="#080808"/>
 
-    <!-- ── HEADER BANNER — authentic P5R 3-layer polygon + p5-bar-top texture ── -->
-    <!-- p5-bar-top.png as base texture across full banner area -->
-    <image href="${p5BarTopUri}" x="10" y="4" width="424" height="66" preserveAspectRatio="none"/>
+    <rect width="762" height="70" fill="#0B0708"/>
+    <rect width="762" height="70" fill="url(#p5-stripes-red)"/>
+    <polygon points="0,46 762,28 762,70 0,70" fill="#E60012" opacity="0.14"/>
 
-    <!-- CONFIDANT section: outer white → inner black → red fill (classic P5R sticker) -->
-    <polygon points="16,12 436,4 424,62 10,68" fill="#FFFFFF"/>
-    <polygon points="22,18 428,10 418,56 16,62" fill="#080808"/>
-    <polygon points="26,22 204,18 198,54 22,57" fill="#E60012"/>
+    <!-- P5R title plaque: the red tab names the section, the black field carries the profile name. -->
+    <polygon points="14,10 464,4 452,56 10,60" fill="#FFFFFF"/>
+    <polygon points="19,15 456,9 446,51 15,55" fill="#080808"/>
+    <polygon points="23,19 194,16 188,48 19,50" fill="#E60012"/>
     ${titlePath1}
-
-    <!-- JFIRNAND — sits in the dark zone right of CONFIDANT pill -->
     ${titlePath2}
+    <g>
+      <animateTransform attributeName="transform" type="translate" values="0,0; -3,-3; 0,0" dur="2.4s" repeatCount="indefinite"/>
+      <image href="${daggerUri}" x="370" y="10" width="40" height="40" preserveAspectRatio="xMidYMid meet" transform="rotate(-14 390 30)"/>
+    </g>
 
-    <!-- Joker icon — anchored to right edge of left panel, clear of text -->
-    <image href="${jokerIconUri}" x="366" y="13" width="44" height="44" preserveAspectRatio="xMidYMid meet"/>
-
-    <!-- BASE: INDONESIA — separate right badge using p5-bar-bottom texture -->
-    <image href="${p5BarBotUri}" x="488" y="6" width="260" height="54" preserveAspectRatio="none"/>
-    <!-- Outer white frame for badge -->
-    <polygon points="496,14 750,8 744,58 490,62" fill="#FFFFFF"/>
-    <polygon points="502,19 744,13 739,53 496,57" fill="#080808"/>
-    <image href="${basedInUri}" x="510" y="17" width="28" height="28" preserveAspectRatio="xMidYMid meet"/>
+    <polygon points="490,12 750,6 744,56 484,62" fill="#FFFFFF"/>
+    <polygon points="496,17 744,11 739,51 490,57" fill="#080808"/>
+    <image href="${basedInUri}" x="534" y="18" width="28" height="28" preserveAspectRatio="xMidYMid meet"/>
     ${basePath}
 
     ${rowsSvg}
@@ -194,14 +187,14 @@ function buildWhoSvg() {
   const p5rUri       = loadIconDataUri('p5r.png');
 
   // All text as actual P5 font paths
-  // JFIRNAND — P5Regular (clean, readable as shown in screenshot)
+  // JFIRNAND uses the P5 display face on the nameplate.
   const namePath = textToPath('JFIRNAND', {
-    font:'regular', size:19, x:304, y:42,
+    font:'headline', size:19, x:304, y:42,
     fill:'#FFFFFF', anchor:'middle', letterSpacing:1.4,
   });
   // LV.MAX badge
   const lvPath = textToPath('LV.MAX', {
-    font:'regular', size:12, x:454, y:42,
+    font:'headline', size:12, x:454, y:42,
     fill:'#FFE600', anchor:'middle', letterSpacing:1.2,
   });
   // Quote bar text

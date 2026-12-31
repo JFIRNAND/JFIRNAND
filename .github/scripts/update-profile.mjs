@@ -66,7 +66,6 @@ function wrapText(text, maxChars = 32, maxLines = 3) {
 function buildRecordSvg({ publicRepos, totalStars, totalForks, followers, topLangs }) {
   const defs = getP5Defs();
   const p5rUri = loadIconDataUri('p5r.png');
-  const jokerIconUri = loadIconDataUri('jokericon.png');
   const daggerUri = loadAssetDataUri('pngegg.png');
   const lightningUri = loadAssetDataUri('pngegg (4).png');
   const cityUri = loadP5DataUri('city.png');
@@ -160,7 +159,10 @@ function buildRecordSvg({ publicRepos, totalStars, totalForks, followers, topLan
     <polygon points="23,19 162,16 156,43 19,46" fill="#E60012"/>
     ${textToPath('RECORD', { font:'regular', size:18, x:90, y:37, fill:'#FFFFFF', anchor:'middle', letterSpacing:1.2 })}
     ${textToPath(USERNAME, { font:'regular', size:17, x:174, y:37, fill:'#FFFFFF', letterSpacing:1.5 })}
-    <image href="${jokerIconUri}" x="304" y="11" width="38" height="38" preserveAspectRatio="xMidYMid meet"/>
+    <g>
+      <animateTransform attributeName="transform" type="translate" values="0,0; -3,-3; 0,0" dur="2.2s" repeatCount="indefinite"/>
+      <image href="${daggerUri}" x="304" y="11" width="38" height="38" preserveAspectRatio="xMidYMid meet" transform="rotate(-14 323 30)"/>
+    </g>
 
     ${statRowsSvg}
   </g>
@@ -176,10 +178,6 @@ function buildRecordSvg({ publicRepos, totalStars, totalForks, followers, topLan
     ${textToPath('ARSENAL', { font:'regular', size:18, x:646, y:37, fill:'#FFFFFF', anchor:'middle', letterSpacing:1.2 })}
     ${textToPath('LANGUAGES', { font:'regular', size:16, x:738, y:37, fill:'#FFFFFF', letterSpacing:1.2 })}
 
-    <g>
-      <animateTransform attributeName="transform" type="translate" values="0,0; -3,-3; 0,0" dur="2.2s" repeatCount="indefinite"/>
-      <image href="${daggerUri}" x="944" y="6" width="58" height="58" preserveAspectRatio="xMidYMid meet" transform="rotate(-12 973 35)"/>
-    </g>
     <image href="${p5rUri}" x="1014" y="10" width="54" height="54" preserveAspectRatio="xMidYMid meet" class="p5-float">
       <animateTransform attributeName="transform" type="translate" values="0,0; 0,-5; 0,0" dur="2.4s" repeatCount="indefinite"/>
     </image>
@@ -320,9 +318,8 @@ function buildStreakSvg(streak) {
   const defs = getP5Defs();
   const cityUri = loadP5DataUri('city.png');
   const sparkleUri = loadP5DataUri('sparkle.png');
-  const jokerSilhouetteUri = loadAssetDataUri('pngegg (1).png');
+  const daggerUri = loadAssetDataUri('pngegg.png');
   const lightningUri = loadAssetDataUri('pngegg (4).png');
-  const jokerIconUri = loadIconDataUri('jokericon.png');
   const total = streak.totalContributions ?? 0;
   const firstDate = streak.firstContribution ? `${formatShortDate(streak.firstContribution, true)} - PRESENT` : 'ALL TIME';
   const currLen = streak.currentStreak?.length ?? 0;
@@ -336,9 +333,6 @@ function buildStreakSvg(streak) {
   <rect width="1100" height="250" fill="url(#p5-halftone-gold)"/>
   <rect width="1100" height="250" fill="url(#p5-stripes)"/>
   <image href="${cityUri}" x="0" y="110" width="1100" height="140" preserveAspectRatio="xMidYMax slice" opacity="0.32"/>
-  <image href="${jokerSilhouetteUri}" x="40" y="26" width="440" height="210" preserveAspectRatio="xMidYMid meet" opacity="0.22">
-    <animate attributeName="opacity" values="0.16;0.34;0.16" dur="2.8s" repeatCount="indefinite"/>
-  </image>
   <image href="${lightningUri}" x="420" y="0" width="260" height="250" preserveAspectRatio="xMidYMid meet" opacity="0.3">
     <animate attributeName="opacity" values="0.2;0.5;0.2" dur="2.0s" repeatCount="indefinite"/>
   </image>
@@ -359,7 +353,10 @@ function buildStreakSvg(streak) {
   <polygon points="23,19 162,16 156,43 19,46" fill="#E60012"/>
   ${textToPath('STREAK', { font:'regular', size:18, x:90, y:37, fill:'#FFFFFF', anchor:'middle', letterSpacing:1.2 })}
   ${textToPath('CONTRIBUTION', { font:'regular', size:16, x:174, y:37, fill:'#FFFFFF', letterSpacing:1.4 })}
-  <image href="${jokerIconUri}" x="350" y="11" width="38" height="38" preserveAspectRatio="xMidYMid meet"/>
+  <g>
+    <animateTransform attributeName="transform" type="translate" values="0,0; -3,-3; 0,0" dur="2.2s" repeatCount="indefinite"/>
+    <image href="${daggerUri}" x="350" y="11" width="38" height="38" preserveAspectRatio="xMidYMid meet" transform="rotate(-14 369 30)"/>
+  </g>
 
   <!-- Panel 1: Total Contributions -->
   <g>
@@ -431,7 +428,6 @@ function updateReadmeMissions(repos) {
   const defs = getP5Defs();
   const p5rUri = loadIconDataUri('p5r.png');
   const daggerUri = loadAssetDataUri('pngegg.png');
-  const jokerIconUri = loadIconDataUri('jokericon.png');
   const featured = repos.slice(0, 5);
 
   const topSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 64" width="1100" height="64">
@@ -446,10 +442,9 @@ function updateReadmeMissions(repos) {
   <polygon points="23,19 194,16 188,48 19,50" fill="#E60012"/>
   ${textToPath('MISSIONS', { font:'regular', size:20, x:107, y:39, fill:'#FFFFFF', anchor:'middle', letterSpacing:1.4 })}
   ${textToPath('COMPENDIUM', { font:'regular', size:20, x:208, y:40, fill:'#FFFFFF', letterSpacing:1.4 })}
-  <image href="${jokerIconUri}" x="404" y="10" width="40" height="40" preserveAspectRatio="xMidYMid meet"/>
   <g>
     <animateTransform attributeName="transform" type="translate" values="0,0; -3,-3; 0,0" dur="2.2s" repeatCount="indefinite"/>
-    <image href="${daggerUri}" x="688" y="6" width="52" height="52" preserveAspectRatio="xMidYMid meet" transform="rotate(-14 714 32)"/>
+    <image href="${daggerUri}" x="404" y="10" width="40" height="40" preserveAspectRatio="xMidYMid meet" transform="rotate(-14 424 30)"/>
   </g>
   <polygon points="754,12 996,6 990,50 748,54" fill="#FFFFFF"/>
   <polygon points="760,17 990,11 985,45 754,49" fill="#080808"/>

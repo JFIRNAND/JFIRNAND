@@ -36,19 +36,6 @@
   <a href="#_"><img src="./assets/divider.svg" alt="Divider" width="100%" /></a>
 </p>
 
-<!-- ==================== MY ARSENAL ==================== -->
-<p align="left">
-  <a href="#_"><img src="./assets/header-arsenal.svg" alt="MY ARSENAL" width="100%" /></a>
-</p>
-
-<p align="center">
-  <a href="#_"><img src="./assets/arsenal-panel.svg" alt="My Arsenal — HTML5, CSS3, JavaScript, C, Python, Git, GitHub" width="100%" /></a>
-</p>
-
-<p align="center">
-  <a href="#_"><img src="./assets/divider.svg" alt="Divider" width="100%" /></a>
-</p>
-
 <!-- ==================== PHANTOM MISSIONS ==================== -->
 <p align="left">
   <a href="#_"><img src="./assets/header-missions.svg" alt="PHANTOM MISSIONS" width="100%" /></a>

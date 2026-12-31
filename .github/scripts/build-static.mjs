@@ -1,7 +1,6 @@
 /**
  * build-static.mjs
  * Generates static SVG assets that never change:
- *   - header-arsenal.svg
  *   - header-activity.svg
  *   - footer.svg
  *
@@ -60,30 +59,6 @@ function stickerLetters(text, {
   }
 
   return `<g filter="url(#p5-sticker)">\n    ${parts.filter(Boolean).join('')}\n  </g>`;
-}
-
-// ─── header-arsenal.svg ────────────────────────────────────────────────────
-function buildHeaderArsenal() {
-  const defs = `<defs>
-  <filter id="p5-sticker" x="-10%" y="-20%" width="120%" height="140%">
-    <feMorphology in="SourceAlpha" operator="dilate" radius="4" result="d"/>
-    <feFlood flood-color="#FFFFFF" result="c"/>
-    <feComposite in="c" in2="d" operator="in" result="o"/>
-    <feMerge><feMergeNode in="o"/><feMergeNode in="SourceGraphic"/></feMerge>
-  </filter>
-</defs>`;
-
-  const letters = stickerLetters('MY ARSENAL', {
-    startX: 25, baseY: 65, fontSize: 40,
-    charWidth: 36, charHeight: 50,
-  });
-
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 100" width="1000" height="100">
-  ${defs}
-  <!-- Left-aligned section → diagonal leans bottom-right -->
-  <polygon points="10,64 990,76 990,88 10,76" fill="#E60012"/>
-  ${letters}
-</svg>`;
 }
 
 // ─── header-activity.svg ───────────────────────────────────────────────────
@@ -183,8 +158,7 @@ function buildFooter() {
 }
 
 // ─── Write files ────────────────────────────────────────────────────────────
-fs.writeFileSync(path.join(ASSETS_DIR, 'header-arsenal.svg'),  buildHeaderArsenal(),  'utf8');
 fs.writeFileSync(path.join(ASSETS_DIR, 'header-activity.svg'), buildHeaderActivity(), 'utf8');
 fs.writeFileSync(path.join(ASSETS_DIR, 'footer.svg'),          buildFooter(),         'utf8');
 
-console.log('Generated header-arsenal.svg, header-activity.svg, footer.svg');
+console.log('Generated header-activity.svg and footer.svg');
