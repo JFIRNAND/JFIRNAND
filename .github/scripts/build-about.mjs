@@ -80,8 +80,8 @@ function buildAboutSvg() {
     fill:'#FFFFFF', anchor:'middle', letterSpacing:1.5,
   });
   const titlePath2 = textToPath('JFIRNAND', {
-    font:'regular', size:21, x:300, y:47,
-    fill:'#FFFFFF', letterSpacing:2,
+    font:'regular', size:21, x:280, y:47,
+    fill:'#FFFFFF', anchor:'middle', letterSpacing:2,
   });
   const basePath = textToPath('BASE: INDONESIA', {
     font:'regular', size:14, x:572, y:38,
