@@ -16,6 +16,21 @@ async function fetchJson(url) {
   return res.json();
 }
 
+/**
+ * Returns an SVG star polygon centred at (cx, cy) with the given size.
+ * This avoids sending ★ (U+2605) to textToPath — P5 fonts don't have that glyph.
+ */
+function starSvg(cx, cy, size = 10, fill = '#FFE600') {
+  const r1 = size, r2 = size * 0.42;
+  const pts = [];
+  for (let i = 0; i < 10; i++) {
+    const angle = (i * Math.PI) / 5 - Math.PI / 2;
+    const r = i % 2 === 0 ? r1 : r2;
+    pts.push(`${(cx + r * Math.cos(angle)).toFixed(2)},${(cy + r * Math.sin(angle)).toFixed(2)}`);
+  }
+  return `<polygon points="${pts.join(' ')}" fill="${fill}"/>`;
+}
+
 function wrapText(text, maxChars = 32, maxLines = 3) {
   const words = String(text || 'No description provided yet.').split(/\s+/);
   const lines = [];
@@ -48,10 +63,10 @@ function buildRecordSvg({ publicRepos, totalStars, totalForks, followers, topLan
   const cityUri = loadP5DataUri('city.png');
 
   const statRows = [
-    { tag: 'REPO', num: '01', label: 'PUBLIC REPOSITORIES', val: String(publicRepos), style: 'red' },
-    { tag: 'STAR', num: '02', label: 'TOTAL STARS EARNED', val: `★ ${totalStars}`, style: 'dark' },
-    { tag: 'FORK', num: '03', label: 'REPOSITORY FORKS', val: String(totalForks), style: 'yellow' },
-    { tag: 'CREW', num: '04', label: 'PHANTOM FOLLOWERS', val: String(followers), style: 'alt' },
+    { tag: 'REPO', num: '01', label: 'PUBLIC REPOSITORIES', val: String(publicRepos),  style: 'red',    icon: false },
+    { tag: 'STAR', num: '02', label: 'TOTAL STARS EARNED',  val: String(totalStars),   style: 'dark',   icon: true  },
+    { tag: 'FORK', num: '03', label: 'REPOSITORY FORKS',    val: String(totalForks),   style: 'yellow', icon: false },
+    { tag: 'CREW', num: '04', label: 'PHANTOM FOLLOWERS',   val: String(followers),    style: 'alt',    icon: false },
   ];
 
   const statRowsSvg = statRows.map((r, i) => {
@@ -69,22 +84,19 @@ function buildRecordSvg({ publicRepos, totalStars, totalForks, followers, topLan
 
     if (isRed) {
       bg = `<polygon points="18,${y - 3} 546,${y - 8} 540,${y + 32} 14,${y + 37}" fill="#E60012"/>`;
-      tagBg = '#080808';
-      tagText = '#FFFFFF';
-      numColor = '#FFE600';
-      labelColor = '#FFFFFF';
-      valColor = '#FFFFFF';
+      tagBg = '#080808'; tagText = '#FFFFFF'; numColor = '#FFE600'; labelColor = '#FFFFFF'; valColor = '#FFFFFF';
     } else if (isYellow) {
       bg = `<polygon points="18,${y - 3} 546,${y - 8} 540,${y + 32} 14,${y + 37}" fill="#FFE600"/>`;
-      tagBg = '#080808';
-      tagText = '#FFE600';
-      numColor = '#E60012';
-      labelColor = '#080808';
-      valColor = '#080808';
+      tagBg = '#080808'; tagText = '#FFE600'; numColor = '#E60012'; labelColor = '#080808'; valColor = '#080808';
     } else {
       bg = `<polygon points="34,${y - 1} 532,${y - 5} 528,${y + 31} 30,${y + 35}" fill="${isAlt ? '#151515' : '#0B0B0B'}"/>
       <line x1="34" y1="${y + 34}" x2="528" y2="${y + 30}" stroke="#2D2D2D" stroke-width="1.5"/>`;
     }
+
+    // For STAR row: render a star polygon + number instead of ★ glyph (P5 font has no ★)
+    const valSvg = r.icon
+      ? starSvg(496, y + 15, 9, valColor) + textToPath(r.val, { font:'regular', size:18, x:510, y:y+22, fill:valColor })
+      : textToPath(r.val, { font:'regular', size:18, x:514, y:y+22, fill:valColor, anchor:'right' });
 
     return `
     <g${isRed || isYellow ? ' class="p5-row-active"' : ''}>
@@ -92,9 +104,9 @@ function buildRecordSvg({ publicRepos, totalStars, totalForks, followers, topLan
       ${bg}
       <polygon points="40,${y + 4} 100,${y + 2} 96,${y + 26} 36,${y + 28}" fill="${tagBg}"/>
       ${textToPath(r.tag, { font:'regular', size:11, x:68, y:y+20, fill:tagText, anchor:'middle' })}
-      ${textToPath(r.num, { font:'headline', size:15, x:114, y:y+21, fill:numColor })}
+      ${textToPath(r.num, { font:'regular', size:15, x:114, y:y+21, fill:numColor })}
       ${textToPath(r.label, { font:'regular', size:14, x:146, y:y+21, fill:labelColor, letterSpacing:0.4 })}
-      ${textToPath(r.val, { font:'headline', size:18, x:514, y:y+22, fill:valColor, anchor:'right' })}
+      ${valSvg}
     </g>`;
   }).join('');
 
@@ -108,12 +120,12 @@ function buildRecordSvg({ publicRepos, totalStars, totalForks, followers, topLan
     return `
     <g>
       <polygon points="586,${y - 1} 1064,${y + 3} 1060,${y + 34} 582,${y + 30}" fill="${i % 2 === 0 ? '#0B0B0B' : '#151515'}"/>
-      ${textToPath(l.name.toUpperCase(), { font:'headline', size:14, x:596, y:y+21, fill:'#FFFFFF', letterSpacing:0.6 })}
+      ${textToPath(l.name.toUpperCase(), { font:'regular', size:14, x:596, y:y+21, fill:'#FFFFFF', letterSpacing:0.6 })}
       <polygon points="736,${y + 6} 958,${y + 8} 954,${y + 24} 732,${y + 22}" fill="#080808" stroke="#FFFFFF" stroke-width="1.5"/>
       <polygon points="736,${y + 6} ${736 + width},${y + 8} ${732 + width},${y + 24} 732,${y + 22}" fill="${fill}" class="p5-bar">
         <animate attributeName="opacity" values="0.75;1;0.75" dur="1.6s" repeatCount="indefinite"/>
       </polygon>
-      ${textToPath(countLabel, { font:'headline', size:12, x:1052, y:y+21, fill:'#E0E0E0', anchor:'right', letterSpacing:0.6 })}
+      ${textToPath(countLabel, { font:'regular', size:12, x:1052, y:y+21, fill:'#E0E0E0', anchor:'right', letterSpacing:0.6 })}
     </g>`;
   }).join('');
 
@@ -137,8 +149,8 @@ function buildRecordSvg({ publicRepos, totalStars, totalForks, followers, topLan
     <polygon points="14,10 356,4 346,52 10,58" fill="#FFFFFF"/>
     <polygon points="19,15 350,9 341,47 15,52" fill="#080808"/>
     <polygon points="23,19 162,16 156,43 19,46" fill="#E60012"/>
-    ${textToPath('RECORD', { font:'headline', size:18, x:90, y:37, fill:'#FFFFFF', anchor:'middle', letterSpacing:1.2 })}
-    ${textToPath(USERNAME, { font:'headline', size:17, x:174, y:37, fill:'#FFFFFF', letterSpacing:1.5 })}
+    ${textToPath('RECORD', { font:'regular', size:18, x:90, y:37, fill:'#FFFFFF', anchor:'middle', letterSpacing:1.2 })}
+    ${textToPath(USERNAME, { font:'regular', size:17, x:174, y:37, fill:'#FFFFFF', letterSpacing:1.5 })}
     <image href="${jokerIconUri}" x="304" y="11" width="38" height="38" preserveAspectRatio="xMidYMid meet"/>
 
     ${statRowsSvg}
@@ -152,8 +164,8 @@ function buildRecordSvg({ publicRepos, totalStars, totalForks, followers, topLan
     <polygon points="560,8 898,14 890,56 554,50" fill="#FFFFFF"/>
     <polygon points="565,13 892,19 885,51 560,45" fill="#080808"/>
     <polygon points="569,17 726,19 720,44 565,42" fill="#E60012"/>
-    ${textToPath('ARSENAL', { font:'headline', size:18, x:646, y:37, fill:'#FFFFFF', anchor:'middle', letterSpacing:1.2 })}
-    ${textToPath('LANGUAGES', { font:'headline', size:16, x:738, y:37, fill:'#FFFFFF', letterSpacing:1.2 })}
+    ${textToPath('ARSENAL', { font:'regular', size:18, x:646, y:37, fill:'#FFFFFF', anchor:'middle', letterSpacing:1.2 })}
+    ${textToPath('LANGUAGES', { font:'regular', size:16, x:738, y:37, fill:'#FFFFFF', letterSpacing:1.2 })}
 
     <g>
       <animateTransform attributeName="transform" type="translate" values="0,0; -3,-3; 0,0" dur="2.2s" repeatCount="indefinite"/>
@@ -210,11 +222,12 @@ function buildMissionsSvg(repos) {
       ${bg}
       <polygon points="48,${y + 5} 152,${y + 3} 147,${y + 32} 44,${y + 34}" fill="${pillBg}"/>
       ${textToPath(lang, { font:'regular', size:11, x:98, y:y+23, fill:pillText, anchor:'middle' })}
-      ${textToPath(num,  { font:'headline', size:16, x:168, y:y+25, fill:numColor })}
+      ${textToPath(num,  { font:'regular', size:16, x:168, y:y+25, fill:numColor })}
       <circle cx="204" cy="${y + 19}" r="3" fill="${dotColor}"/>
-      ${textToPath(title, { font:'headline', size:16, x:220, y:y+25, fill:titleColor, letterSpacing:0.6 })}
-      ${hasDemo ? `<polygon points="562,${y + 6} 648,${y + 5} 644,${y + 31} 558,${y + 32}" fill="${isActive ? '#FFFFFF' : '#080808'}" stroke="${isActive ? '#FFFFFF' : '#E60012'}" stroke-width="1.5"/>` + textToPath('LIVE DEMO', { font:'headline', size:10, x:603, y:y+23, fill:isActive ? '#080808' : '#FFFFFF', anchor:'middle' }) : ''}
-      ${textToPath(`★ ${stars}`, { font:'headline', size:16, x:720, y:y+25, fill:starColor, anchor:'right' })}
+      ${textToPath(title, { font:'regular', size:16, x:220, y:y+25, fill:titleColor, letterSpacing:0.6 })}
+      ${hasDemo ? `<polygon points="562,${y + 6} 648,${y + 5} 644,${y + 31} 558,${y + 32}" fill="${isActive ? '#FFFFFF' : '#080808'}" stroke="${isActive ? '#FFFFFF' : '#E60012'}" stroke-width="1.5"/>` + textToPath('LIVE DEMO', { font:'regular', size:10, x:603, y:y+23, fill:isActive ? '#080808' : '#FFFFFF', anchor:'middle' }) : ''}
+      ${starSvg(702, y + 15, 7, starColor)}
+      ${textToPath(String(stars), { font:'regular', size:16, x:716, y:y+25, fill:starColor })}
     </g>`;
   }).join('');
 
@@ -237,13 +250,13 @@ function buildMissionsSvg(repos) {
     <polygon points="16,12 436,4 424,62 10,68" fill="#FFFFFF"/>
     <polygon points="22,18 428,10 418,56 16,62" fill="#080808"/>
     <polygon points="26,22 194,19 188,52 22,55" fill="#E60012"/>
-    ${textToPath('MISSIONS', { font:'headline', size:21, x:108, y:43, fill:'#FFFFFF', anchor:'middle', letterSpacing:1.4 })}
-    ${textToPath('COMPENDIUM', { font:'headline', size:20, x:208, y:44, fill:'#FFFFFF', letterSpacing:1.5 })}
+    ${textToPath('MISSIONS', { font:'regular', size:21, x:108, y:43, fill:'#FFFFFF', anchor:'middle', letterSpacing:1.4 })}
+    ${textToPath('COMPENDIUM', { font:'regular', size:20, x:208, y:44, fill:'#FFFFFF', letterSpacing:1.5 })}
 
     <!-- Top-right Count Badge -->
     <polygon points="546,14 756,8 750,52 540,56" fill="#FFFFFF"/>
     <polygon points="552,19 750,13 745,47 546,51" fill="#080808"/>
-    ${textToPath(`TARGETS: ${repos.length}`, { font:'headline', size:14, x:648, y:38, fill:'#FFE600', anchor:'middle', letterSpacing:1.2 })}
+    ${textToPath(`TARGETS: ${repos.length}`, { font:'regular', size:14, x:648, y:38, fill:'#FFE600', anchor:'middle', letterSpacing:1.2 })}
 
     ${rowsSvg}
   </g>
@@ -255,24 +268,25 @@ function buildMissionsSvg(repos) {
 
     <!-- Result/Info Header -->
     <polygon points="764,20 960,12 952,56 758,62" fill="#E60012"/>
-    ${textToPath('TARGET', { font:'headline', size:21, x:858, y:44, fill:'#FFFFFF', anchor:'middle', letterSpacing:1.6 })}
+    ${textToPath('TARGET', { font:'regular', size:21, x:858, y:44, fill:'#FFFFFF', anchor:'middle', letterSpacing:1.6 })}
 
     <image href="${p5rUri}" x="978" y="44" width="72" height="72" preserveAspectRatio="xMidYMid meet"/>
 
-    ${textToPath('FEATURED // 01', { font:'headline', size:12, x:790, y:102, fill:'#E60012', letterSpacing:1.2 })}
-    ${textToPath(esc(topRepo.name.toUpperCase().slice(0, 18)), { font:'headline', size:20, x:790, y:132, fill:'#FFFFFF', letterSpacing:0.8 })}
+    ${textToPath('FEATURED // 01', { font:'regular', size:12, x:790, y:102, fill:'#E60012', letterSpacing:1.2 })}
+    ${textToPath(esc(topRepo.name.toUpperCase().slice(0, 18)), { font:'regular', size:20, x:790, y:132, fill:'#FFFFFF', letterSpacing:0.8 })}
 
     <polygon points="790,148 912,145 908,173 786,176" fill="#FFE600"/>
-    ${textToPath(esc((topRepo.language || 'CODE').toUpperCase()), { font:'headline', size:12, x:849, y:165, fill:'#080808', anchor:'middle', letterSpacing:0.8 })}
+    ${textToPath(esc((topRepo.language || 'CODE').toUpperCase()), { font:'regular', size:12, x:849, y:165, fill:'#080808', anchor:'middle', letterSpacing:0.8 })}
 
     <polygon points="922,145 1044,142 1040,170 918,173" fill="#171717" stroke="#FFFFFF" stroke-width="1.5"/>
-    ${textToPath(`★ ${topRepo.stargazers_count || 0} STARS`, { font:'headline', size:12, x:981, y:162, fill:'#FFFFFF', anchor:'middle', letterSpacing:0.8 })}
+    ${starSvg(930, 156, 7, '#FFFFFF')}
+    ${textToPath(`${topRepo.stargazers_count || 0} STARS`, { font:'regular', size:12, x:945, y:162, fill:'#FFFFFF', letterSpacing:0.8 })}
 
     <line x1="790" y1="198" x2="1048" y2="192" stroke="#E60012" stroke-width="2"/>
     ${multilineToPath(descLines, { font:'regular', size:13, x:790, startY:236, lineHeight:22, fill:'#E0E0E0' })}
 
     <polygon points="790,324 1048,314 1044,352 786,360" fill="${topRepo.homepage ? '#E60012' : '#171717'}" stroke="#FFFFFF" stroke-width="1.5"/>
-    ${textToPath(topRepo.homepage ? 'STATUS // LIVE DEPLOYED' : 'STATUS // ACTIVE REPO', { font:'headline', size:12, x:917, y:341, fill:'#FFFFFF', anchor:'middle', letterSpacing:1.2 })}
+    ${textToPath(topRepo.homepage ? 'STATUS // LIVE DEPLOYED' : 'STATUS // ACTIVE REPO', { font:'regular', size:12, x:917, y:341, fill:'#FFFFFF', anchor:'middle', letterSpacing:1.2 })}
   </g>
 </svg>`;
 }
@@ -334,15 +348,15 @@ function buildStreakSvg(streak) {
   <polygon points="14,10 402,4 392,52 10,58" fill="#FFFFFF"/>
   <polygon points="19,15 396,9 387,47 15,52" fill="#080808"/>
   <polygon points="23,19 162,16 156,43 19,46" fill="#E60012"/>
-  ${textToPath('STREAK', { font:'headline', size:18, x:90, y:37, fill:'#FFFFFF', anchor:'middle', letterSpacing:1.2 })}
-  ${textToPath('CONTRIBUTION', { font:'headline', size:16, x:174, y:37, fill:'#FFFFFF', letterSpacing:1.4 })}
+  ${textToPath('STREAK', { font:'regular', size:18, x:90, y:37, fill:'#FFFFFF', anchor:'middle', letterSpacing:1.2 })}
+  ${textToPath('CONTRIBUTION', { font:'regular', size:16, x:174, y:37, fill:'#FFFFFF', letterSpacing:1.4 })}
   <image href="${jokerIconUri}" x="350" y="11" width="38" height="38" preserveAspectRatio="xMidYMid meet"/>
 
   <!-- Panel 1: Total Contributions -->
   <g>
     <polygon points="50,74 366,68 360,210 44,214" fill="#141414" stroke="#FFFFFF" stroke-width="2"/>
     <polygon points="58,64 166,62 162,88 54,90" fill="#FFFFFF"/>
-    ${textToPath('TOTAL', { font:'headline', size:12, x:110, y:81, fill:'#080808', anchor:'middle' })}
+    ${textToPath('TOTAL', { font:'regular', size:12, x:110, y:81, fill:'#080808', anchor:'middle' })}
     ${textToPath(String(total), { font:'headline', size:44, x:205, y:142, fill:'#FFFFFF', anchor:'middle' })}
     ${textToPath('TOTAL CONTRIBUTIONS', { font:'regular', size:12, x:205, y:170, fill:'#E0E0E0', anchor:'middle', letterSpacing:1 })}
     ${textToPath(firstDate, { font:'regular', size:11, x:205, y:194, fill:'#A8A8A8', anchor:'middle' })}
@@ -353,7 +367,7 @@ function buildStreakSvg(streak) {
     <polygon points="384,56 716,52 710,216 378,220" fill="#E60012"/>
     <polygon points="392,64 708,60 702,208 386,212" fill="#080808" stroke="#FFFFFF" stroke-width="2.5"/>
     <polygon points="468,48 632,46 626,76 462,78" fill="#FFE600"/>
-    ${textToPath('CURRENT STREAK', { font:'headline', size:12, x:547, y:67, fill:'#080808', anchor:'middle', letterSpacing:1.2 })}
+    ${textToPath('CURRENT STREAK', { font:'regular', size:12, x:547, y:67, fill:'#080808', anchor:'middle', letterSpacing:1.2 })}
 
     <!-- Stylized P5R Star/Ring behind number -->
     <circle cx="547" cy="126" r="34" fill="none" stroke="#E60012" stroke-width="5" class="p5-ring">
@@ -361,7 +375,7 @@ function buildStreakSvg(streak) {
       <animate attributeName="stroke-width" values="4;7;4" dur="1.6s" repeatCount="indefinite"/>
     </circle>
     ${textToPath(String(currLen), { font:'headline', size:40, x:547, y:141, fill:'#FFE600', anchor:'middle' })}
-    ${textToPath('DAY STREAK', { font:'headline', size:12, x:547, y:178, fill:'#FFFFFF', anchor:'middle', letterSpacing:1 })}
+    ${textToPath('DAY STREAK', { font:'regular', size:12, x:547, y:178, fill:'#FFFFFF', anchor:'middle', letterSpacing:1 })}
     ${textToPath(currRange, { font:'regular', size:11, x:547, y:198, fill:'#D4D4D4', anchor:'middle' })}
   </g>
 
@@ -369,7 +383,7 @@ function buildStreakSvg(streak) {
   <g>
     <polygon points="734,68 1052,64 1046,208 728,212" fill="#141414" stroke="#FFFFFF" stroke-width="2"/>
     <polygon points="932,56 1042,54 1038,80 928,82" fill="#FFE600"/>
-    ${textToPath('RECORD', { font:'headline', size:12, x:985, y:73, fill:'#080808', anchor:'middle' })}
+    ${textToPath('RECORD', { font:'regular', size:12, x:985, y:73, fill:'#080808', anchor:'middle' })}
     ${textToPath(String(longLen), { font:'headline', size:44, x:890, y:142, fill:'#FFFFFF', anchor:'middle' })}
     ${textToPath('LONGEST STREAK', { font:'regular', size:12, x:890, y:170, fill:'#E0E0E0', anchor:'middle', letterSpacing:1 })}
     ${textToPath(longRange, { font:'regular', size:11, x:890, y:194, fill:'#A8A8A8', anchor:'middle' })}
@@ -421,8 +435,8 @@ function updateReadmeMissions(repos) {
   <polygon points="14,10 464,4 452,56 10,60" fill="#FFFFFF"/>
   <polygon points="19,15 456,9 446,51 15,55" fill="#080808"/>
   <polygon points="23,19 194,16 188,48 19,50" fill="#E60012"/>
-  ${textToPath('MISSIONS', { font:'headline', size:20, x:107, y:39, fill:'#FFFFFF', anchor:'middle', letterSpacing:1.4 })}
-  ${textToPath('COMPENDIUM', { font:'headline', size:20, x:208, y:40, fill:'#FFFFFF', letterSpacing:1.4 })}
+  ${textToPath('MISSIONS', { font:'regular', size:20, x:107, y:39, fill:'#FFFFFF', anchor:'middle', letterSpacing:1.4 })}
+  ${textToPath('COMPENDIUM', { font:'regular', size:20, x:208, y:40, fill:'#FFFFFF', letterSpacing:1.4 })}
   <image href="${jokerIconUri}" x="404" y="10" width="40" height="40" preserveAspectRatio="xMidYMid meet"/>
   <g>
     <animateTransform attributeName="transform" type="translate" values="0,0; -3,-3; 0,0" dur="2.2s" repeatCount="indefinite"/>
@@ -430,7 +444,7 @@ function updateReadmeMissions(repos) {
   </g>
   <polygon points="754,12 996,6 990,50 748,54" fill="#FFFFFF"/>
   <polygon points="760,17 990,11 985,45 754,49" fill="#080808"/>
-  ${textToPath(`TARGETS: ${repos.length}`, { font:'headline', size:14, x:872, y:36, fill:'#FFE600', anchor:'middle', letterSpacing:1.2 })}
+  ${textToPath(`TARGETS: ${repos.length}`, { font:'regular', size:14, x:872, y:36, fill:'#FFE600', anchor:'middle', letterSpacing:1.2 })}
   <image href="${p5rUri}" x="1014" y="6" width="52" height="52" preserveAspectRatio="xMidYMid meet" class="p5-float">
     <animateTransform attributeName="transform" type="translate" values="0,0; 0,-5; 0,0" dur="2.2s" repeatCount="indefinite"/>
   </image>
@@ -464,11 +478,12 @@ function updateReadmeMissions(repos) {
   <polygon points="20,7 825,5 825,51 14,53" fill="${bg}"/>
   <polygon points="34,14 140,12 135,44 30,46" fill="${pillBg}"/>
   ${textToPath(lang, { font:'regular', size:11, x:85, y:34, fill:'#FFFFFF', anchor:'middle' })}
-  ${textToPath(num,  { font:'headline', size:16, x:156, y:29, fill:numColor })}
+  ${textToPath(num,  { font:'regular', size:16, x:156, y:29, fill:numColor })}
   <circle cx="190" cy="23" r="3" fill="${dotColor}"/>
-  ${textToPath(name, { font:'headline', size:16, x:204, y:29, fill:'#FFFFFF', letterSpacing:0.6 })}
+  ${textToPath(name, { font:'regular', size:16, x:204, y:29, fill:'#FFFFFF', letterSpacing:0.6 })}
   ${textToPath(desc, { font:'regular', size:11, x:204, y:45, fill:descColor })}
-  ${textToPath(`★ ${stars}`, { font:'headline', size:16, x:802, y:35, fill:starColor, anchor:'right' })}
+  ${starSvg(784, 23, 7, starColor)}
+  ${textToPath(String(stars), { font:'regular', size:16, x:796, y:29, fill:starColor })}
 </svg>`;
 
     const actionSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 275 58" width="275" height="58" preserveAspectRatio="none">
@@ -481,9 +496,9 @@ function updateReadmeMissions(repos) {
     ? `<polygon points="18,12 238,10 233,44 14,46" fill="${isFirst ? '#FFE600' : '#E60012'}" stroke="#FFFFFF" stroke-width="1.5"${isFirst ? ' class="p5-glow"' : ''}>
          <animate attributeName="opacity" values="1;0.65;1" dur="1.4s" repeatCount="indefinite"/>
        </polygon>
-       ${textToPath('LIVE DEMO ↗', { font:'headline', size:12, x:126, y:33, fill:isFirst ? '#080808' : '#FFFFFF', anchor:'middle', letterSpacing:0.8 })}`
+       ${textToPath('LIVE DEMO ↗', { font:'regular', size:12, x:126, y:33, fill:isFirst ? '#080808' : '#FFFFFF', anchor:'middle', letterSpacing:0.8 })}`
     : `<polygon points="18,12 238,10 233,44 14,46" fill="#171717" stroke="#FFFFFF" stroke-width="1.5"/>
-       ${textToPath('VIEW REPO ↗', { font:'headline', size:12, x:126, y:33, fill:'#FFFFFF', anchor:'middle', letterSpacing:0.8 })}`}
+       ${textToPath('VIEW REPO ↗', { font:'regular', size:12, x:126, y:33, fill:'#FFFFFF', anchor:'middle', letterSpacing:0.8 })}`}
 </svg>`;
 
     fs.writeFileSync(path.join(ASSETS_DIR, `mission-${num}-repo.svg`), repoSvg, 'utf8');
@@ -558,3 +573,4 @@ main().catch((err) => {
   console.error(err);
   process.exit(1);
 });
+

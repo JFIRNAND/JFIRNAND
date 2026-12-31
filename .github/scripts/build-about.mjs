@@ -55,11 +55,11 @@ function buildAboutSvg() {
     // TAG label (small, inside pill) — P5Regular
     const tagPath = textToPath(r.tag, { font:'regular', size:12, x:86, y:y+21, fill:tagText, anchor:'middle' });
     // Row number — P5Headline
-    const numPath = textToPath(r.num, { font:'headline', size:17, x:144, y:y+22, fill:numFill });
+    const numPath = textToPath(r.num, { font:'regular', size:17, x:144, y:y+22, fill:numFill });
     // Row label — P5Regular
     const labelPath = textToPath(r.label, { font:'regular', size:15, x:194, y:y+22, fill:textFill });
     // Right status — P5Headline
-    const rightPath = textToPath(r.right, { font:'headline', size:14, x:720, y:y+22, fill:rightFill, anchor:'right', letterSpacing:0.8 });
+    const rightPath = textToPath(r.right, { font:'regular', size:14, x:720, y:y+22, fill:rightFill, anchor:'right', letterSpacing:0.8 });
 
     return `
     <g${isRed || isYellow ? ' class="p5-row-active"' : ''}>
@@ -74,13 +74,16 @@ function buildAboutSvg() {
     </g>`;
   }).join('');
 
-  // Title banner text as paths
-  const titlePath1 = textToPath('CONFIDANT', { font:'headline', size:22, x:112, y:46, fill:'#FFFFFF', anchor:'middle', letterSpacing:1.5 });
-  const titlePath2 = textToPath('JFIRNAND',  { font:'headline', size:22, x:218, y:46, fill:'#FFFFFF', letterSpacing:2 });
-  const basePath   = textToPath('BASE: INDONESIA', { font:'headline', size:14, x:548, y:38, fill:'#FFFFFF', letterSpacing:1.2 });
+  // Title banner text as paths — improved proportions and hierarchy
+  // CONFIDANT: larger, more prominent red pill that fills the banner properly
+  const titlePath1 = textToPath('CONFIDANT', { font:'headline', size:26, x:120, y:50, fill:'#FFFFFF', anchor:'middle', letterSpacing:2.5 });
+  // JFIRNAND username: clear separation, larger presence
+  const titlePath2 = textToPath('JFIRNAND',  { font:'regular', size:26, x:300, y:50, fill:'#FFFFFF', letterSpacing:3 });
+  // BASE: INDONESIA — right badge, cleaner alignment
+  const basePath   = textToPath('BASE: INDONESIA', { font:'regular', size:15, x:580, y:40, fill:'#FFFFFF', letterSpacing:1.4 });
   // Info panel
   const infoTitle  = textToPath('INFO',   { font:'headline', size:21, x:826, y:266, fill:'#FFFFFF', anchor:'middle', letterSpacing:2 });
-  const infoRole   = textToPath('PHANTOM DEVELOPER', { font:'headline', size:16, x:794, y:304, fill:'#FFE600', letterSpacing:1 });
+  const infoRole   = textToPath('PHANTOM DEVELOPER', { font:'regular', size:16, x:794, y:304, fill:'#FFE600', letterSpacing:1 });
   const infoLine1  = textToPath('Building web UIs, Discord bots,',  { font:'regular', size:13, x:794, y:330, fill:'#FFFFFF' });
   const infoLine2  = textToPath('and sharpening fundamentals',      { font:'regular', size:13, x:794, y:350, fill:'#D4D4D4' });
   const infoLine3  = textToPath('one commit at a time.',            { font:'regular', size:13, x:794, y:370, fill:'#D4D4D4' });
@@ -114,16 +117,28 @@ function buildAboutSvg() {
     <polygon points="28,36 746,20 756,82 744,398 22,408 32,190" fill="#FFFFFF"/>
     <polygon points="36,44 738,29 746,84 736,390 30,399 40,190" fill="#080808"/>
 
-    <!-- Title banner uses actual P5 bar image as background -->
-    <image href="${p5BarTopUri}" x="10" y="4" width="424" height="66" preserveAspectRatio="none"/>
-    <polygon points="26,22 204,18 198,54 22,57" fill="#E60012"/>
-    ${titlePath1}
-    ${titlePath2}
-    <image href="${jokerIconUri}" x="366" y="13" width="44" height="44" preserveAspectRatio="xMidYMid meet"/>
+    <!-- Title banner: P5 bar image as texture layer -->
+    <image href="${p5BarTopUri}" x="10" y="2" width="760" height="76" preserveAspectRatio="none" opacity="0.9"/>
 
-    <!-- Base badge uses actual P5 bar image -->
-    <image href="${p5BarBotUri}" x="488" y="6" width="272" height="54" preserveAspectRatio="none"/>
-    <image href="${basedInUri}" x="510" y="16" width="30" height="30" preserveAspectRatio="xMidYMid meet"/>
+    <!-- CONFIDANT red pill — wider, more dominant -->
+    <polygon points="22,14 254,10 246,62 18,66" fill="#E60012"/>
+    <!-- White outline of pill -->
+    <polygon points="22,14 254,10 246,62 18,66" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+    ${titlePath1}
+
+    <!-- Separator dot between CONFIDANT and JFIRNAND -->
+    <circle cx="268" cy="38" r="4" fill="#E60012"/>
+
+    <!-- JFIRNAND — more space, sits cleanly to the right -->
+    ${titlePath2}
+
+    <!-- Joker icon — positioned to right of name with breathing room -->
+    <image href="${jokerIconUri}" x="468" y="10" width="48" height="48" preserveAspectRatio="xMidYMid meet"/>
+
+    <!-- Base badge — P5 bar image + proper right-side composition -->
+    <image href="${p5BarBotUri}" x="526" y="4" width="230" height="62" preserveAspectRatio="none" opacity="0.9"/>
+    <polygon points="530,10 750,6 744,60 524,64" fill="none" stroke="#FFFFFF" stroke-width="1.5"/>
+    <image href="${basedInUri}" x="538" y="18" width="28" height="28" preserveAspectRatio="xMidYMid meet"/>
     ${basePath}
 
     ${rowsSvg}
@@ -171,86 +186,151 @@ function buildWhoSvg() {
   const musicUri     = loadIconDataUri('musicnote.png');
   const movieUri     = loadIconDataUri('movieicon.png');
   const p5rUri       = loadIconDataUri('p5r.png');
+  const sparkleUri   = loadP5DataUri('sparkle.png');
+  const cityUri      = loadP5DataUri('city.png');
 
-  // All text as P5 font paths
-  const namePath   = textToPath('JFIRNAND', { font:'headline', size:19, x:304, y:42, fill:'#FFFFFF', anchor:'middle', letterSpacing:1.4 });
-  const lvPath     = textToPath('LV.MAX',   { font:'headline', size:12, x:454, y:42, fill:'#FFE600', anchor:'middle', letterSpacing:1.2 });
-  const quotePath  = textToPath('"A developer who keeps learning, building, and turning ideas into real projects."',
-                                { font:'regular', size:13, x:272, y:94, fill:'#FFFFFF' });
-  const line1      = textToPath('Hi, I\'m Jonathan Firnand Firdaus (JFIRNAND), a developer based in Indonesia.',
-                                { font:'regular', size:14, x:266, y:138, fill:'#FFFFFF' });
-  const line2      = textToPath('I focus on web development, UI/UX prototyping, and building Discord bots.',
-                                { font:'regular', size:13, x:266, y:164, fill:'#D4D4D4' });
-  const line3      = textToPath('I like experimenting with new tools and turning ideas into working projects.',
-                                { font:'regular', size:13, x:266, y:188, fill:'#D4D4D4' });
+  // ── All text as P5Regular paths (clean, readable) ──────────────────────
+  // Name banner — prominent
+  const namePath   = textToPath('JFIRNAND', {
+    font:'regular', size:42, x:302, y:88,
+    fill:'#FFFFFF', anchor:'middle', letterSpacing:5,
+  });
+  // Codename label — small accent above name
+  const codePath   = textToPath('PHANTOM DEVELOPER', {
+    font:'regular', size:14, x:302, y:46,
+    fill:'#FFE600', anchor:'middle', letterSpacing:3,
+  });
+  // Intro line 1 — largest body text
+  const line1 = textToPath(
+    'Hi, I\'m Jonathan Firnand Firdaus, a developer based in Indonesia.',
+    { font:'regular', size:14, x:302, y:142, fill:'#FFFFFF', anchor:'middle' }
+  );
+  // Intro line 2–3
+  const line2 = textToPath(
+    'I focus on web development, UI/UX prototyping,',
+    { font:'regular', size:13, x:302, y:166, fill:'#D4D4D4', anchor:'middle' }
+  );
+  const line3 = textToPath(
+    'and building Discord bots.',
+    { font:'regular', size:13, x:302, y:186, fill:'#D4D4D4', anchor:'middle' }
+  );
+  // Quote — right side accent panel
+  const quoteLine1 = textToPath(
+    '"A developer who keeps learning,',
+    { font:'regular', size:14, x:720, y:104, fill:'#FFFFFF', anchor:'middle' }
+  );
+  const quoteLine2 = textToPath(
+    'building, and turning ideas',
+    { font:'regular', size:14, x:720, y:124, fill:'#FFFFFF', anchor:'middle' }
+  );
+  const quoteLine3 = textToPath(
+    'into real projects."',
+    { font:'regular', size:14, x:720, y:144, fill:'#FFFFFF', anchor:'middle' }
+  );
+  // LV label
+  const lvPath = textToPath('LV.MAX', {
+    font:'regular', size:12, x:382, y:88,
+    fill:'#FFE600', anchor:'middle', letterSpacing:1,
+  });
 
+  // ── SVG ──────────────────────────────────────────────────────────────────
+  // Layout: full-width character introduction banner
+  // Left 1/4: Joker portrait in angled red frame (no speech bubble)
+  // Right 3/4: dark panel with name prominent + bio + quote accent strip
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 270" width="1100" height="270">
   ${defs}
   <defs>
     <clipPath id="who-char-clip">
-      <polygon points="24,20 200,14 190,248 14,254"/>
+      <polygon points="14,8 218,4 208,262 10,266"/>
     </clipPath>
   </defs>
-  <rect width="1100" height="270" fill="#080808"/>
+
+  <!-- Background -->
+  <rect width="1100" height="270" fill="#07080B"/>
   <rect width="1100" height="270" fill="url(#p5-halftone)"/>
   <rect width="1100" height="270" fill="url(#p5-stripes)"/>
-
-  <polygon points="0,210 1100,162 1100,270 0,270" fill="#E60012">
-    <animate attributeName="opacity" values="0.16;0.34;0.16" dur="2.4s" repeatCount="indefinite"/>
-  </polygon>
-  <polygon points="560,0 1100,0 1100,95 620,62" fill="#E60012">
-    <animate attributeName="opacity" values="0.12;0.28;0.12" dur="3.0s" repeatCount="indefinite"/>
-  </polygon>
-  <image href="${slashUri}" x="640" y="-10" width="460" height="190" preserveAspectRatio="xMidYMid slice" opacity="0.14">
-    <animate attributeName="opacity" values="0.10;0.24;0.10" dur="2.6s" repeatCount="indefinite"/>
+  <image href="${cityUri}" x="0" y="150" width="1100" height="120" preserveAspectRatio="xMidYMax slice" opacity="0.28"/>
+  <image href="${sparkleUri}" x="850" y="10" width="260" height="200" preserveAspectRatio="xMidYMid meet" opacity="0.22">
+    <animate attributeName="opacity" values="0.14;0.38;0.14" dur="2.8s" repeatCount="indefinite"/>
   </image>
 
-  <!-- Character frame -->
-  <g>
-    <polygon points="18,14 206,8 196,254 8,260" fill="#FFFFFF"/>
-    <polygon points="22,18 202,12 192,250 12,256" fill="#080808"/>
-    <polygon points="24,20 200,14 190,248 14,254" fill="#E60012"/>
-    <polygon points="24,20 200,14 190,248 14,254" fill="url(#p5-halftone)"/>
-    <g clip-path="url(#who-char-clip)">
-      <g>
-        <animateTransform attributeName="transform" type="translate" values="0,0; 0,-3; 0,0" dur="2.8s" repeatCount="indefinite"/>
-        <image href="${jokerOnlyUri}" x="14" y="26" width="186" height="226" preserveAspectRatio="xMidYMax meet"/>
-      </g>
+  <!-- Bottom crimson flash -->
+  <polygon points="0,222 1100,178 1100,270 0,270" fill="#E60012">
+    <animate attributeName="opacity" values="0.14;0.30;0.14" dur="2.6s" repeatCount="indefinite"/>
+  </polygon>
+
+  <!-- Speed slash accent (top-right) -->
+  <image href="${slashUri}" x="680" y="-10" width="430" height="180" preserveAspectRatio="xMidYMid slice" opacity="0.12">
+    <animate attributeName="opacity" values="0.08;0.20;0.08" dur="2.6s" repeatCount="indefinite"/>
+  </image>
+
+  <!-- ── LEFT PANEL: Character portrait in angled frame ── -->
+  <!-- Outer white border (parallelogram) -->
+  <polygon points="10,8 218,4 208,262 6,266" fill="#FFFFFF"/>
+  <!-- Inner black fill -->
+  <polygon points="14,12 213,8 204,258 10,262" fill="#080808"/>
+  <!-- Red accent layer -->
+  <polygon points="16,14 211,10 202,256 12,260" fill="#E60012"/>
+  <!-- Halftone overlay -->
+  <polygon points="16,14 211,10 202,256 12,260" fill="url(#p5-halftone)"/>
+  <!-- Character image -->
+  <g clip-path="url(#who-char-clip)">
+    <g>
+      <animateTransform attributeName="transform" type="translate" values="0,0; 0,-4; 0,0" dur="3.0s" repeatCount="indefinite"/>
+      <image href="${jokerOnlyUri}" x="10" y="10" width="210" height="258" preserveAspectRatio="xMidYMax meet"/>
     </g>
   </g>
 
-  <!-- P5R Speech Bubble -->
-  <g>
-    <polygon points="236,42 1082,26 1072,238 228,248 232,158 186,138 234,122" fill="#FFFFFF"/>
-    <polygon points="243,48 1075,33 1066,231 235,241 239,153 200,138 241,127" fill="#080808"/>
+  <!-- ── CENTER/RIGHT PANEL: Identity + bio (NO speech bubble) ── -->
+  <!-- Main outer frame — sharp parallelogram, not a chat box -->
+  <polygon points="234,10 1086,4 1080,260 228,266" fill="#FFFFFF"/>
+  <polygon points="239,15 1081,9 1075,254 233,261" fill="#0D0D0D"/>
 
-    <!-- Speaker nameplate -->
-    <polygon points="224,14 516,8 504,58 214,64" fill="#FFFFFF"/>
-    <polygon points="229,19 510,13 499,53 220,58" fill="#080808"/>
-    <polygon points="233,23 380,20 373,49 225,52" fill="#E60012"/>
-    ${namePath}
-    <polygon points="396,26 401,34 410,35 403,41 405,50 396,45 387,50 389,41 382,35 391,34" fill="#FFE600"/>
-    ${lvPath}
+  <!-- Name display area — dominant red band across top of panel -->
+  <polygon points="239,15 1081,9 1077,100 235,106" fill="#E60012"/>
 
-    <!-- Quote highlight bar -->
-    <polygon points="256,74 1046,64 1042,102 252,112" fill="#E60012"/>
-    ${quotePath}
+  <!-- Thinner black overlay for text legibility -->
+  <polygon points="239,15 1081,9 1077,100 235,106" fill="#000000" opacity="0.42"/>
 
-    <!-- Dialogue body — P5Regular paths -->
-    ${line1}
-    ${line2}
-    ${line3}
+  <!-- PHANTOM DEVELOPER label above name -->
+  <polygon points="262,20 572,16 566,50 256,54" fill="#000000" opacity="0.5"/>
+  ${codePath}
 
-    <image href="${musicUri}" x="896" y="196" width="26" height="26" preserveAspectRatio="xMidYMid meet" opacity="0.9"/>
-    <image href="${movieUri}" x="930" y="196" width="26" height="26" preserveAspectRatio="xMidYMid meet" opacity="0.9"/>
-    <image href="${p5rUri}" x="970" y="184" width="44" height="44" preserveAspectRatio="xMidYMid meet" class="p5-float">
-      <animateTransform attributeName="transform" type="translate" values="0,0; 0,-4; 0,0" dur="2.2s" repeatCount="indefinite"/>
-    </image>
-    <!-- Blinking advance arrow -->
-    <polygon points="1028,200 1048,200 1038,216" fill="#FFE600">
-      <animate attributeName="opacity" values="1;0.2;1" dur="1s" repeatCount="indefinite"/>
-    </polygon>
-  </g>
+  <!-- Name — large, clean, prominent -->
+  ${namePath}
+
+  <!-- LV.MAX badge — inline with name -->
+  <polygon points="332,68 420,66 416,94 328,96" fill="#000000" opacity="0.6"/>
+  ${lvPath}
+
+  <!-- Diagonal separator below name band -->
+  <polygon points="239,100 1081,95 1077,112 235,117" fill="#FFFFFF" opacity="0.08"/>
+
+  <!-- Bio text area — clean dark panel -->
+  ${line1}
+  ${line2}
+  ${line3}
+
+  <!-- ── RIGHT ACCENT STRIP: Quote + icons ── -->
+  <!-- Vertical divider -->
+  <polygon points="590,15 598,15 594,254 586,254" fill="#E60012" opacity="0.6"/>
+
+  <!-- Quote panel background -->
+  <polygon points="602,20 1076,14 1071,250 596,256" fill="#000000" opacity="0.3"/>
+
+  <!-- Quote text (centered in right half) -->
+  ${quoteLine1}
+  ${quoteLine2}
+  ${quoteLine3}
+
+  <!-- Interest icons — right panel bottom -->
+  <image href="${musicUri}" x="654" y="166" width="26" height="26" preserveAspectRatio="xMidYMid meet" opacity="0.85"/>
+  <image href="${movieUri}" x="690" y="166" width="26" height="26" preserveAspectRatio="xMidYMid meet" opacity="0.85"/>
+
+  <!-- P5R seal -->
+  <image href="${p5rUri}" x="1016" y="202" width="46" height="46" preserveAspectRatio="xMidYMid meet" class="p5-float">
+    <animateTransform attributeName="transform" type="translate" values="0,0; 0,-4; 0,0" dur="2.4s" repeatCount="indefinite"/>
+  </image>
 </svg>`;
 }
 
